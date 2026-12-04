@@ -4,7 +4,8 @@
 // Runs on the Cloudflare Worker (everything else on the site is static).
 //
 // Worker settings:
-//   APPS_SCRIPT_URL       the Apps Script web app URL (set in wrangler.jsonc)
+//   APPS_SCRIPT_URL       optional: the Apps Script web app URL (defaults to DEFAULT_APPS_SCRIPT_URL
+//                         below, so deleting the dashboard variable cannot break the forms)
 //   APPS_SCRIPT_SECRET    secret: the FORM_SECRET printed by setup() in the Apps Script
 //                         (a secret named FORM_SECRET is accepted too)
 //   TURNSTILE_SECRET_KEY  optional: enables Cloudflare Turnstile checks
@@ -13,6 +14,10 @@ import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
 
 export const prerender = false;
+
+// Not a secret: anyone can see this address, and the script only accepts posts that carry APPS_SCRIPT_SECRET.
+const DEFAULT_APPS_SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbwCvrQZl4idwkMhc_wzo9F6h5JCt97GoERy0G29mWnob_Put6AHBZEDpUQhhCkvmfDWfQ/exec';
 
 type FormKey = 'enroll' | 'contact' | 'employment';
 
@@ -99,7 +104,10 @@ export const POST: APIRoute = async ({ request, redirect }) => {
 
   // Bots: filled the hidden honeypot field, or submitted within 2 seconds of loading the page.
   const t = Number(data.get('_t') ?? 0);
-  if (String(data.get('website') ?? '').trim() !== '' || (t > 0 && Date.now() - t < 2000)) {
+  const honeypot = String(data.get('pb_check') ?? '').trim() !== '';
+  const tooFast = t > 0 && Date.now() - t < 2000;
+  if (honeypot || tooFast) {
+    console.warn(`[forms] ${key}: dropped as spam (${honeypot ? 'hidden field filled' : 'sent within 2 seconds'}), no email sent`);
     return redirect(form.thanks, 303);
   }
 
@@ -136,9 +144,10 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     .map(([name, label]) => [label, value(name)] as const)
     .filter(([, v]) => v !== '');
 
+  const scriptUrl = cfg.APPS_SCRIPT_URL || DEFAULT_APPS_SCRIPT_URL;
   const scriptSecret = cfg.APPS_SCRIPT_SECRET || cfg.FORM_SECRET;
-  if (!cfg.APPS_SCRIPT_URL || !scriptSecret) {
-    console.error('[forms] Email delivery is not configured (APPS_SCRIPT_URL, APPS_SCRIPT_SECRET).');
+  if (!scriptSecret) {
+    console.error('[forms] Email delivery is not configured: the APPS_SCRIPT_SECRET secret is missing.');
     return errorPage('Our online form is temporarily unavailable.', 503);
   }
 
@@ -146,7 +155,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   let result: { ok?: boolean; error?: string } = {};
   try {
     // Apps Script answers with a redirect to the result, which fetch follows.
-    const res = await fetch(cfg.APPS_SCRIPT_URL, {
+    const res = await fetch(scriptUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -173,6 +182,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     return errorPage('Something went wrong on our side.', 502);
   }
 
+  console.log(`[forms] ${key}: sent to Apps Script, which accepted it`);
   return redirect(form.thanks, 303);
 };
 

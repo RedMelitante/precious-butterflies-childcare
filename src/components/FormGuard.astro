@@ -11,8 +11,9 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 <input type="hidden" name="_form" value={form} />
 <input type="hidden" name="_t" data-form-time />
 <div class="sr-only" aria-hidden="true">
-  <label for={`website-${form}`}>Leave this field empty</label>
-  <input id={`website-${form}`} type="text" name="website" tabindex="-1" autocomplete="off" />
+  <label for={`pb-check-${form}`}>Leave this field empty</label>
+  <!-- Named so browser autofill and password managers leave it alone. -->
+  <input id={`pb-check-${form}`} type="text" name="pb_check" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" />
 </div>
 {siteKey && (
   <>
