@@ -3,7 +3,7 @@
 //
 // Worker settings (wrangler secret put / dashboard):
 //   RESEND_API_KEY        secret: API key for https://resend.com (email delivery)
-//   FORM_TO_EMAIL         where leads go (still to be confirmed with the center)
+//   FORM_TO_EMAIL         where leads go (set in wrangler.jsonc: digitalservicesmaster@gmail.com)
 //   FORM_FROM_EMAIL       verified sender, e.g. "Website <forms@preciousbutterflieschildcare.com>"
 //   TURNSTILE_SECRET_KEY  optional secret: enables Cloudflare Turnstile checks
 //                         (set PUBLIC_TURNSTILE_SITE_KEY at build time to show the widget)

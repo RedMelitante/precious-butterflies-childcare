@@ -7,10 +7,10 @@
 - [x] 301s for the old URLs found so far, keeping query strings (see `redirects.md`)
 - [x] The 9 Parent Info PDFs copied from the old site into `/files/`
 - [x] Real forms with honeypot, timing check and optional Turnstile, emailed through Resend
+- [x] Form submissions go to digitalservicesmaster@gmail.com (`FORM_TO_EMAIL` in `wrangler.jsonc`)
 - [x] Images converted to WebP, lazy-loaded below the fold, with width and height set
 
 ## Needs the center or the account owner
-- [ ] **Email address that receives form submissions**, set with `wrangler secret put FORM_TO_EMAIL`
 - [ ] Resend account and API key; verify the sending domain for `FORM_FROM_EMAIL`
 - [ ] Optional: Turnstile site key (`PUBLIC_TURNSTILE_SITE_KEY`) and secret (`TURNSTILE_SECRET_KEY`)
 - [ ] Review the Privacy Policy text (it's a template)

@@ -11,10 +11,11 @@
   },
   "observability": { "enabled": true },
   "vars": {
+    // Inbox that receives every form submission (comma-separate to add more addresses).
+    "FORM_TO_EMAIL": "digitalservicesmaster@gmail.com",
     // Verified sender for form emails (the domain must be verified in Resend).
     "FORM_FROM_EMAIL": "Precious Butterflies Website <forms@preciousbutterflieschildcare.com>"
-    // FORM_TO_EMAIL, RESEND_API_KEY and TURNSTILE_SECRET_KEY are set as secrets:
-    //   npx wrangler secret put FORM_TO_EMAIL
+    // RESEND_API_KEY and TURNSTILE_SECRET_KEY are set as secrets:
     //   npx wrangler secret put RESEND_API_KEY
     //   npx wrangler secret put TURNSTILE_SECRET_KEY   (optional)
   }
