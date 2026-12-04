@@ -7,7 +7,7 @@
 - [x] 301s for the old URLs found so far, keeping query strings (see `redirects.md`)
 - [x] The 9 Parent Info PDFs copied from the old site into `/files/`
 - [x] Real forms with honeypot, timing check and optional Turnstile, emailed by Google Apps Script
-- [x] Form submissions go to jennie@digitalservicesmaster.com (sent from redmelitante@digitalservicesmaster.com) and are logged to a Google Sheet
+- [x] Form submissions go to preciousbutterflieschildcare@gmail.com (sent from redmelitante@digitalservicesmaster.com) and are logged to a Google Sheet
 - [x] Images converted to WebP, lazy-loaded below the fold, with width and height set
 
 ## Needs the center or the account owner
