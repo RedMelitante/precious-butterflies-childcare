@@ -1,6 +1,6 @@
 # Precious Butterflies Child Care website
 
-The production site for **Precious Butterflies Child Care** (2050 Woodbridge Ave., Edison, NJ 08817), built with [Astro](https://astro.build) from the approved Claude Design and deployed to a Cloudflare Worker named `precious-butterflies-child-care`.
+The production site for **Precious Butterflies Child Care** (2050 Woodbridge Ave., Edison, NJ 08817), built with [Astro](https://astro.build) from the approved Claude Design and deployed to a Cloudflare Worker named `precious-butterflies-childcare`.
 
 ## Commands
 
