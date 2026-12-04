@@ -44,7 +44,7 @@ All six program pages share `Program.astro`. Choose one with the `program` prop:
 
 The Enrollment, Contact and Employment forms post to `/api/forms` on the Worker. The endpoint checks required fields, a honeypot field and a minimum fill time, plus Cloudflare Turnstile when it's configured. It then passes the lead to a **Google Apps Script** (`apps-script/Code.gs`), which:
 
-- emails it to **jennie@digitalservicesmaster.com** from the redmelitante@digitalservicesmaster.com Google account that runs the script, with the visitor's email as reply-to and any resume (PDF or Word, up to 5 MB) attached;
+- emails it to **preciousbutterflieschildcare@gmail.com** from the redmelitante@digitalservicesmaster.com Google account that runs the script, with the visitor's email as reply-to and any resume (PDF or Word, up to 5 MB) attached;
 - adds a row to a "Precious Butterflies Website Leads" Google Sheet, so there's a record of every lead.
 
 The visitor then lands on the matching thank-you page. Until the Apps Script is connected, the forms show a "temporarily unavailable, please call 732-339-0021" page, so no lead is silently lost.
