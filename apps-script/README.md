@@ -1,6 +1,6 @@
 # Form mailer: Google Apps Script setup
 
-The website's forms are emailed by this Apps Script, running in the **redmelitante@digitalservicesmaster.com** Google account. Emails come from that account and go to **redmelitante@gmail.com** (set as `TO_EMAIL` at the top of `Code.gs`), so there's nothing to verify and no email service to pay for. Each lead is also added to a Google Sheet.
+The website's forms are emailed by this Apps Script, running in the **redmelitante@digitalservicesmaster.com** Google account. Emails come from that account and go to **jennie@digitalservicesmaster.com** (set as `TO_EMAIL` at the top of `Code.gs`), so there's nothing to verify and no email service to pay for. Each lead is also added to a Google Sheet.
 
 Setup takes about 5 minutes. Do it while signed in to Google as **redmelitante@digitalservicesmaster.com**.
 
