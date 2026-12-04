@@ -48,11 +48,10 @@ Set these on the Worker before launch:
 
 ```bash
 npx wrangler secret put RESEND_API_KEY
-npx wrangler secret put FORM_TO_EMAIL          # the center's inbox; still to be confirmed
 npx wrangler secret put TURNSTILE_SECRET_KEY   # optional
 ```
 
-`FORM_FROM_EMAIL` is set in `wrangler.jsonc`. Its domain must be verified in Resend. To show the Turnstile widget, set `PUBLIC_TURNSTILE_SITE_KEY` at build time (see `.env.example`). Until email is configured, the forms show a "temporarily unavailable, please call 732-339-0021" page, so no lead is silently lost.
+Submissions are emailed to **digitalservicesmaster@gmail.com** (`FORM_TO_EMAIL` in `wrangler.jsonc`; comma-separate to add more addresses). `FORM_FROM_EMAIL` is also set in `wrangler.jsonc`. Its domain must be verified in Resend. To show the Turnstile widget, set `PUBLIC_TURNSTILE_SITE_KEY` at build time (see `.env.example`). Until email is configured, the forms show a "temporarily unavailable, please call 732-339-0021" page, so no lead is silently lost.
 
 For local testing, copy `.dev.vars.example` to `.dev.vars` and run `npm run preview`.
 
