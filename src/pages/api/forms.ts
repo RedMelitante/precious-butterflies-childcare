@@ -3,9 +3,9 @@
 // the Gmail account that deployed it and logs it to a Google Sheet.
 // Runs on the Cloudflare Worker (everything else on the site is static).
 //
-// Worker secrets (npx wrangler secret put NAME):
-//   APPS_SCRIPT_URL       the Apps Script web app URL (ends in /exec)
-//   APPS_SCRIPT_SECRET    the FORM_SECRET printed by setup() in the Apps Script
+// Worker settings:
+//   APPS_SCRIPT_URL       the Apps Script web app URL (set in wrangler.jsonc)
+//   APPS_SCRIPT_SECRET    secret: the FORM_SECRET printed by setup() in the Apps Script
 //   TURNSTILE_SECRET_KEY  optional: enables Cloudflare Turnstile checks
 //                         (set PUBLIC_TURNSTILE_SITE_KEY at build time to show the widget)
 import type { APIRoute } from 'astro';

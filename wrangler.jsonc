@@ -9,10 +9,13 @@
     "binding": "ASSETS",
     "directory": "./dist"
   },
-  "observability": { "enabled": true }
-  // Form emails are sent by the Google Apps Script in apps-script/ (to digitalservicesmaster@gmail.com).
-  // Set its URL and shared secret as Worker secrets (see apps-script/README.md):
-  //   npx wrangler secret put APPS_SCRIPT_URL
-  //   npx wrangler secret put APPS_SCRIPT_SECRET
+  "observability": { "enabled": true },
+  "vars": {
+    // Google Apps Script web app that emails form leads to digitalservicesmaster@gmail.com
+    // (apps-script/Code.gs, deployed from that account). It rejects requests without the secret.
+    "APPS_SCRIPT_URL": "https://script.google.com/macros/s/AKfycbwCvrQZl4idwkMhc_wzo9F6h5JCt97GoERy0G29mWnob_Put6AHBZEDpUQhhCkvmfDWfQ/exec"
+  }
+  // Secrets (see apps-script/README.md):
+  //   npx wrangler secret put APPS_SCRIPT_SECRET     the FORM_SECRET printed by setup()
   //   npx wrangler secret put TURNSTILE_SECRET_KEY   (optional)
 }

@@ -1,4 +1,4 @@
 # Copy to .dev.vars for local testing of the form endpoint with `npm run preview`.
-APPS_SCRIPT_URL=https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec
+# APPS_SCRIPT_URL comes from wrangler.jsonc.
 APPS_SCRIPT_SECRET=
 TURNSTILE_SECRET_KEY=

@@ -24,17 +24,13 @@ Setup takes about 5 minutes. Do it while signed in to Google as **digitalservice
 4. Click **Deploy** and copy the **Web app URL** (it ends in `/exec`).
 
 ## 4. Connect the website
-From the website repository, run each command and paste the value when asked:
+The current Web app URL is already set as `APPS_SCRIPT_URL` in `wrangler.jsonc`. If you ever create a *new* deployment (a new URL), update it there.
 
-```bash
-npx wrangler secret put APPS_SCRIPT_URL
-```
+From the website repository, set the secret and paste the `FORM_SECRET` from step 2 when asked:
 
 ```bash
 npx wrangler secret put APPS_SCRIPT_SECRET
 ```
-
-`APPS_SCRIPT_URL` is the Web app URL from step 3. `APPS_SCRIPT_SECRET` is the `FORM_SECRET` from step 2.
 
 ## Changing things later
 - **Recipients:** edit `TO_EMAIL` at the top of the script (separate several addresses with commas). Then **Deploy → Manage deployments → Edit → Version: New version → Deploy**. The URL stays the same.

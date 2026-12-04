@@ -11,7 +11,8 @@
 - [x] Images converted to WebP, lazy-loaded below the fold, with width and height set
 
 ## Needs the center or the account owner
-- [ ] Deploy the Apps Script from digitalservicesmaster@gmail.com and set `APPS_SCRIPT_URL` and `APPS_SCRIPT_SECRET` (see `apps-script/README.md`)
+- [x] Apps Script deployed from digitalservicesmaster@gmail.com; URL set in `wrangler.jsonc`
+- [ ] Set the `APPS_SCRIPT_SECRET` Worker secret (the `FORM_SECRET` from the script's `setup()` log)
 - [ ] Optional: Turnstile site key (`PUBLIC_TURNSTILE_SITE_KEY`) and secret (`TURNSTILE_SECRET_KEY`)
 - [ ] Review the Privacy Policy text (it's a template)
 - [ ] Full weekly opening hours. The schema in `BaseLayout.astro` uses Mon–Fri 7am–6pm, taken from the drop-in hours

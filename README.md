@@ -49,10 +49,9 @@ The Enrollment, Contact and Employment forms post to `/api/forms` on the Worker.
 
 The visitor then lands on the matching thank-you page. Until the Apps Script is connected, the forms show a "temporarily unavailable, please call 732-339-0021" page, so no lead is silently lost.
 
-Setup takes about 5 minutes: follow `apps-script/README.md`, then set the two Worker secrets it gives you:
+The script is deployed from digitalservicesmaster@gmail.com, and its web app URL is set as `APPS_SCRIPT_URL` in `wrangler.jsonc`. The one remaining step is to set the shared secret (the `FORM_SECRET` that the script's `setup()` printed) on the Worker:
 
 ```bash
-npx wrangler secret put APPS_SCRIPT_URL
 npx wrangler secret put APPS_SCRIPT_SECRET
 npx wrangler secret put TURNSTILE_SECRET_KEY   # optional
 ```
