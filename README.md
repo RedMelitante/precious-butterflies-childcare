@@ -44,12 +44,12 @@ All six program pages share `Program.astro`. Choose one with the `program` prop:
 
 The Enrollment, Contact and Employment forms post to `/api/forms` on the Worker. The endpoint checks required fields, a honeypot field and a minimum fill time, plus Cloudflare Turnstile when it's configured. It then passes the lead to a **Google Apps Script** (`apps-script/Code.gs`), which:
 
-- emails it to **redmelitante@gmail.com** from the digitalservicesmaster@gmail.com Gmail account that runs the script, with the visitor's email as reply-to and any resume (PDF or Word, up to 5 MB) attached;
+- emails it to **redmelitante@gmail.com** from the redmelitante@digitalservicesmaster.com Google account that runs the script, with the visitor's email as reply-to and any resume (PDF or Word, up to 5 MB) attached;
 - adds a row to a "Precious Butterflies Website Leads" Google Sheet, so there's a record of every lead.
 
 The visitor then lands on the matching thank-you page. Until the Apps Script is connected, the forms show a "temporarily unavailable, please call 732-339-0021" page, so no lead is silently lost.
 
-The script is deployed from digitalservicesmaster@gmail.com, and its web app URL is set as `APPS_SCRIPT_URL` in `wrangler.jsonc`. The one remaining step is to set the shared secret (the `FORM_SECRET` that the script's `setup()` printed) on the Worker:
+The script is deployed from redmelitante@digitalservicesmaster.com. Its web app URL is set as `APPS_SCRIPT_URL` in `wrangler.jsonc` and is also built into `src/pages/api/forms.ts`, so the forms still work if that variable is deleted in the dashboard. The Worker needs one secret: `APPS_SCRIPT_SECRET`, the `FORM_SECRET` that the script's `setup()` printed. Set it in the Cloudflare dashboard under **Settings → Runtime variables and secrets**, with type **Secret**. Build variables don't reach the running site. You can also set it from the command line:
 
 ```bash
 npx wrangler secret put APPS_SCRIPT_SECRET
@@ -57,6 +57,8 @@ npx wrangler secret put TURNSTILE_SECRET_KEY   # optional
 ```
 
 To show the Turnstile widget, set `PUBLIC_TURNSTILE_SITE_KEY` at build time (see `.env.example`). For local testing, copy `.dev.vars.example` to `.dev.vars` and run `npm run preview`.
+
+If a visitor sees the thank-you page but no email arrives, check the Worker's **Observability → Logs**. Each submission logs whether it was dropped as spam, accepted by the Apps Script, or rejected with an error.
 
 ## SEO and redirects
 
