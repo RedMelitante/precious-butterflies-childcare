@@ -13,7 +13,7 @@
  */
 
 /** Who receives the lead emails. Separate several addresses with commas. */
-var TO_EMAIL = 'jennie@digitalservicesmaster.com';
+var TO_EMAIL = 'analou@digitalservicesmaster.com';
 
 /** Name shown as the sender of the lead emails. */
 var SENDER_NAME = 'Precious Butterflies Website';
