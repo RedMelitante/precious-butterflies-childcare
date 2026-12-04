@@ -2,7 +2,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   // Cloudflare Worker for preciousbutterflieschildcare.com.
   // `npm run deploy` builds the site and deploys it. Test on the workers.dev URL before changing DNS.
-  "name": "precious-butterflies-child-care",
+  "name": "precious-butterflies-childcare",
+  // Keep variables set in the Cloudflare dashboard when GitHub builds redeploy the Worker.
+  "keep_vars": true,
   "main": "@astrojs/cloudflare/entrypoints/server",
   "compatibility_date": "2026-11-29",
   "assets": {
