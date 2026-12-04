@@ -7,11 +7,11 @@
 - [x] 301s for the old URLs found so far, keeping query strings (see `redirects.md`)
 - [x] The 9 Parent Info PDFs copied from the old site into `/files/`
 - [x] Real forms with honeypot, timing check and optional Turnstile, emailed by Google Apps Script
-- [x] Form submissions go to redmelitante@gmail.com (sent from digitalservicesmaster@gmail.com) and are logged to a Google Sheet
+- [x] Form submissions go to redmelitante@gmail.com (sent from redmelitante@digitalservicesmaster.com) and are logged to a Google Sheet
 - [x] Images converted to WebP, lazy-loaded below the fold, with width and height set
 
 ## Needs the center or the account owner
-- [x] Apps Script deployed from digitalservicesmaster@gmail.com; URL set in `wrangler.jsonc`
+- [x] Apps Script deployed from redmelitante@digitalservicesmaster.com; URL set in `wrangler.jsonc`
 - [ ] Set the `APPS_SCRIPT_SECRET` Worker secret (the `FORM_SECRET` from the script's `setup()` log)
 - [ ] Optional: Turnstile site key (`PUBLIC_TURNSTILE_SITE_KEY`) and secret (`TURNSTILE_SECRET_KEY`)
 - [ ] Review the Privacy Policy text (it's a template)

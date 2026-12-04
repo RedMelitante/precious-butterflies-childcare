@@ -1,8 +1,8 @@
 # Form mailer: Google Apps Script setup
 
-The website's forms are emailed by this Apps Script, running in the **digitalservicesmaster@gmail.com** Google account. Emails come from that account and go to **redmelitante@gmail.com** (set as `TO_EMAIL` at the top of `Code.gs`), so there's nothing to verify and no email service to pay for. Each lead is also added to a Google Sheet.
+The website's forms are emailed by this Apps Script, running in the **redmelitante@digitalservicesmaster.com** Google account. Emails come from that account and go to **redmelitante@gmail.com** (set as `TO_EMAIL` at the top of `Code.gs`), so there's nothing to verify and no email service to pay for. Each lead is also added to a Google Sheet.
 
-Setup takes about 5 minutes. Do it while signed in to Google as **digitalservicesmaster@gmail.com**.
+Setup takes about 5 minutes. Do it while signed in to Google as **redmelitante@digitalservicesmaster.com**.
 
 ## 1. Create the script
 1. Go to script.google.com and click **New project**.
@@ -35,4 +35,5 @@ npx wrangler secret put APPS_SCRIPT_SECRET
 ## Changing things later
 - **Recipients:** edit `TO_EMAIL` at the top of the script (separate several addresses with commas). Then **Deploy → Manage deployments → Edit → Version: New version → Deploy**. The URL stays the same.
 - **Any edit to the script** needs that same "new version" step before the website uses it.
+- **Why a test works but the form doesn't:** **Run** in the editor (for example `sendTestEmail`) uses the code as saved in the editor. The website calls the deployed version, which only changes when you deploy a new version. If test emails arrive but form emails go to the old address, the deployment still runs the old version.
 - **Limit:** a free Gmail account can send about 100 emails a day through Apps Script, far more than this site needs.
