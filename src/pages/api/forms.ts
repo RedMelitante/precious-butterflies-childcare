@@ -104,7 +104,10 @@ export const POST: APIRoute = async ({ request, redirect }) => {
 
   // Bots: filled the hidden honeypot field, or submitted within 2 seconds of loading the page.
   const t = Number(data.get('_t') ?? 0);
-  if (String(data.get('website') ?? '').trim() !== '' || (t > 0 && Date.now() - t < 2000)) {
+  const honeypot = String(data.get('pb_check') ?? '').trim() !== '';
+  const tooFast = t > 0 && Date.now() - t < 2000;
+  if (honeypot || tooFast) {
+    console.warn(`[forms] ${key}: dropped as spam (${honeypot ? 'hidden field filled' : 'sent within 2 seconds'}), no email sent`);
     return redirect(form.thanks, 303);
   }
 
@@ -179,6 +182,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     return errorPage('Something went wrong on our side.', 502);
   }
 
+  console.log(`[forms] ${key}: sent to Apps Script, which accepted it`);
   return redirect(form.thanks, 303);
 };
 
