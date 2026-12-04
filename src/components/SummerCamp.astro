@@ -1,0 +1,144 @@
+---
+// Generated from docs/design/SummerCamp.dc.html (Claude Design handoff), then edited by hand.
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { DCLogic } from '../lib/dc';
+
+class Component extends DCLogic {
+  renderVals() {
+    const safe = [
+      'Staff background-checked through NJ DCF and the FBI',
+      'All staff CPR and First Aid trained',
+      'Video surveillance, footage available on request',
+      'Magnetic locks and a family entry code',
+      'CACFP-approved meals and snacks'
+    ];
+    return { safe };
+  }
+}
+
+const __props = { ...{}, ...Astro.props };
+const __v = { ...__props, ...new Component(__props).renderVals() };
+const { safe } = __v;
+---
+<div style="width: 100%; min-height: 100vh; background: #fffdf5; display: flex; flex-direction: column; font-family: Nunito, sans-serif; color: #2d2640">
+  <Header active="programs" />
+  <main>
+    <!-- HERO -->
+    <section style="padding: 40px 0 80px">
+      <div class="wrap" style="display: flex; flex-direction: column; gap: 32px">
+        <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/programs/">Programs</a><span aria-hidden="true">›</span><span style="color: #2d2640">Summer Camp</span></nav>
+        <div class="g2">
+          <div style="display: flex; flex-direction: column; gap: 22px">
+            <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+              <span class="ic" style="width: 52px; height: 52px; border-radius: 16px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z M12 2v2 M12 20v2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M2 12h2 M20 12h2 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4"></path></svg></span>
+              <span class="chip" style="background: #efe9fb; color: #4f3696">Summer break program</span>
+            </div>
+            <h1 class="h1">Summer Camp</h1>
+            <p style="font-weight: 800; color: #6d4fc2; font-size: 18px; margin-top: -8px">Kool Kidz Summer Camp at Precious Butterflies</p>
+            <p class="lead" style="max-width: 520px">We will be offering a summer program for the upcoming summer break. Campers are always doing projects, playing games, and making new friends.</p>
+            <div class="btns">
+              <a class="btn btn-p" href="/enroll/">Reserve a summer spot</a>
+              <a class="btn btn-o" href="tel:7323390021">Call 732-339-0021</a>
+            </div>
+          </div>
+          <div style="position: relative">
+            <div aria-hidden="true" style="position: absolute; inset: 24px -18px -22px 30px; background: #fef08a; border-radius: 44% 56% 48% 52% / 54% 44% 56% 46%"></div>
+            <img width="1224" height="924" src="/images/mos-outside-9.webp" alt="Children playing outside on the playground" style="display: block; width: 100%; object-fit: cover; height: auto; position: relative; border-radius: 36px; border: 6px solid #ffffff; box-sizing: border-box">
+            <svg width="64" height="64" viewBox="0 0 48 48" fill="none" stroke="#6d4fc2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; top: -28px; left: 12px; transform: rotate(-14deg)"><path d="M24 16v20 M24 20C18 8 6 8 7 17c1 7 9 8 17 7 M24 20c6-12 18-12 17-3-1 7-9 8-17 7 M24 25c-7 1-13 6-10 11 3 4 8-1 10-6 M24 25c7 1 13 6 10 11-3 4-8-1-10-6 M24 16c-2-4-4-6-6-7 M24 16c2-4 4-6 6-7"></path></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- INTRO -->
+    <section class="sec">
+      <div class="wrap g2" style="align-items: start">
+        <div style="display: flex; flex-direction: column; gap: 18px">
+          <span class="eyebrow">What families say</span>
+          <h2 class="h2">“She is having an absolute blast.”</h2>
+          <p class="lead">“I also signed my oldest daughter up for Precious Butterflies Kool Kidz Summer Camp and so far she is having an absolute blast. She is always doing projects, playing games, and has made a bunch of new friends.”</p>
+          <p style="font-weight: 800">Tanya Roman, parent</p>
+        </div>
+        <div class="card" style="background: #efe9fb; border-color: #ddd2f5; display: flex; flex-direction: column; gap: 16px">
+          <span class="ic" style="background: #ffffff; color: #6d4fc2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z M9 12l2 2 4-4"></path></svg></span>
+          <h3 style="font-size: 26px">The same safety, all summer</h3>
+          <ul style="display: flex; flex-direction: column; gap: 10px">
+            {(safe).map((s) => (<Fragment>
+              <li style="display: flex; gap: 10px; align-items: flex-start; font-weight: 700; font-size: 16px; color: #3f3852"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6d4fc2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M5 12l5 5 9-10"></path></svg>{s}</li>
+            </Fragment>))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- GETTING READY (from the June newsletter) -->
+    <section class="sec" style="background: #fefce8; border-top: 1px solid #f3e8a6; border-bottom: 1px solid #f3e8a6">
+      <div class="wrap">
+        <div class="sh">
+          <span class="ic l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z M7 5H5v16h14V5h-2 M8 12l2 2 3-3 M8 17h8"></path></svg></span>
+          <h2 class="h2">Getting ready for summer</h2>
+          <p class="lead">A few details for parents, from our newsletter.</p>
+        </div>
+        <ul class="g3" style="gap: 16px">
+          <li class="card" style="display: flex; flex-direction: column; gap: 10px; padding: 24px"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z M12 2v2 M12 20v2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M2 12h2 M20 12h2 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4"></path></svg></span><h3 class="h3">Bug spray and sun screen</h3><p class="mute" style="font-size: 16px">Bring bug spray and sun screen for your little ones. Please remember to label the bottles with your child’s name.</p></li>
+          <li class="card" style="display: flex; flex-direction: column; gap: 10px; padding: 24px"><span class="ic p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 15l2 2 4-4"></path></svg></span><h3 class="h3">Signed permission form</h3><p class="mute" style="font-size: 16px">If you would like us to put sunscreen or insect repellent on your child, please be sure to bring back the signed permission form.</p></li>
+          <li class="card" style="display: flex; flex-direction: column; gap: 10px; padding: 24px"><span class="ic l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4"></path></svg></span><h3 class="h3">Let us know your plans</h3><p class="mute" style="font-size: 16px">If you do not plan to have your children in the daycare for the summer, please let us know.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- RESOURCES (calendar + checklist) -->
+    <section id="resources" class="sec">
+      <div class="wrap">
+        <div class="sh">
+          <span class="ic p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12 M7 10l5 5 5-5 M5 21h14"></path></svg></span>
+          <h2 class="h2">Get ready for summer camp</h2>
+          <p class="lead">Everything you need before the first day, in one place.</p>
+        </div>
+        <div class="g2" style="gap: 24px; align-items: stretch">
+          <div class="card" style="display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap">
+            <span class="ic l" style="width: 72px; height: 72px; border-radius: 22px"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4 M7 14h2 M11 14h2 M15 14h2 M7 17h2 M11 17h2"></path></svg></span>
+            <div style="display: flex; flex-direction: column; gap: 12px; flex: 1 1 240px">
+              <h3 style="font-size: 26px">Summer Camp Calendar</h3>
+              <p class="mute" style="font-size: 16px">Information will be posted for our summer program. Call us for the latest dates.</p>
+              <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px">
+                <a class="btn btn-p btn-sm" href="/parent-info/">View calendars</a>
+                <a class="btn btn-o btn-sm" href="tel:7323390021">Call 732-339-0021</a>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap">
+            <span class="ic p" style="width: 72px; height: 72px; border-radius: 22px"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z M7 5H5v16h14V5h-2 M8 12l2 2 3-3 M8 17h8"></path></svg></span>
+            <div style="display: flex; flex-direction: column; gap: 12px; flex: 1 1 240px">
+              <h3 style="font-size: 26px">Summer Camp Readiness Checklist</h3>
+              <p class="mute" style="font-size: 16px">Everything to prepare before your child’s first day of camp.</p>
+              <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px">
+                <a class="btn btn-p btn-sm" href="/contact/">Contact us for the checklist</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section style="padding: 0 0 96px; background: #ffffff">
+      <div class="wrap">
+        <div style="background: #fef08a; border-radius: 40px; padding: 64px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px; position: relative; overflow: hidden">
+          <svg class="bfly" width="140" height="140" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="left: 50px; top: 30px; transform: rotate(-16deg); opacity: 0.25"><path d="M24 16v20 M24 20C18 8 6 8 7 17c1 7 9 8 17 7 M24 20c6-12 18-12 17-3-1 7-9 8-17 7 M24 25c-7 1-13 6-10 11 3 4 8-1 10-6 M24 25c7 1 13 6 10 11-3 4-8-1-10-6 M24 16c-2-4-4-6-6-7 M24 16c2-4 4-6 6-7"></path></svg>
+          <h2 class="h2" style="max-width: 640px; position: relative">Save your child’s summer spot</h2>
+          <p class="lead" style="color: #4a4357; max-width: 540px; position: relative">Contact us for a tour. Do not delay, as space is limited.</p>
+          <div class="btns" style="justify-content: center; width: 100%; max-width: 520px; position: relative">
+            <a class="btn btn-p" href="/enroll/">Reserve a summer spot</a>
+            <a class="btn btn-o" href="tel:7323390021">Call 732-339-0021</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <div class="show-m" style="position: sticky; bottom: 0; z-index: 40; background: #fffdf5; border-top: 1px solid #ece5d3; padding: 10px 14px; gap: 10px; box-shadow: 0 -8px 24px rgba(45, 38, 64, 0.12)">
+    <a class="btn btn-o" href="tel:7323390021" style="flex: 1; min-height: 50px; padding: 0 12px">Call</a>
+    <a class="btn btn-p" href="/enroll/" style="flex: 1.6; min-height: 50px; padding: 0 12px">Reserve a spot</a>
+  </div>
+</div>

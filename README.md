@@ -1,1 +1,68 @@
-# precious-butterflies-childcare
+# Precious Butterflies Child Care website
+
+The production site for **Precious Butterflies Child Care** (2050 Woodbridge Ave., Edison, NJ 08817), built with [Astro](https://astro.build) from the approved Claude Design and deployed to a Cloudflare Worker named `precious-butterflies-child-care`.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm install` | Install dependencies (Node 22.23.4 or newer) |
+| `npm run dev` | Local dev server at http://localhost:4321 |
+| `npm run build` | Optimize images, then build the static pages and the Worker into `dist/` |
+| `npm run preview` | Build, then run the real Worker locally with `wrangler dev` (http://localhost:8787) |
+| `npm run deploy` | Build and deploy to Cloudflare (`wrangler login` first) |
+
+## How it's organized
+
+```
+src/
+  components/      One component per design artboard (Home, Program, Safety, Header, Footer, ...)
+  pages/           Routes. Each wraps a component in the layout with its SEO data
+  pages/api/forms.ts   Form endpoint: the only code that runs on the Worker
+  layouts/BaseLayout.astro   <head>: title, meta description, canonical, Open Graph, ChildCare schema
+  data/site.ts     Business details plus the title and description of every page
+  styles/site.css  Design tokens and shared styles (from the design's site.css)
+  assets/images/   Source photos. Converted to WebP in public/images/ at build time
+  lib/dc.ts        Small base class so each artboard's original data logic runs at build time
+public/files/      PDFs carried over from the old WordPress site
+scripts/optimize-images.mjs   JPG/PNG -> WebP (max 1600px wide) and the favicons
+docs/              The Claude Design handoff: CODEX_BRIEF.md, design/*.dc.html, site.css, image-list.csv
+```
+
+### Design fidelity
+
+Each component was generated from its `docs/design/*.dc.html` artboard, keeping the markup, inline styles and copy exactly as they are. Each artboard's `renderVals()` data logic is kept in the component's frontmatter, so lists, cards and program content come from the same data the design uses. The interactive parts are small client scripts:
+
+- Header: Programs dropdown (hover or arrow button, Esc to close) and the mobile menu
+- Home: FAQ accordion
+- Photos: album filter, "Load more" in steps of 24, and a lightbox (previous/next, arrow keys, Esc)
+- Enroll: fields for a second and third child appear when 2 or 3 children are selected
+
+All six program pages share `Program.astro`. Choose one with the `program` prop: `infants`, `toddlers`, `preschool`, `kindergarten`, `aftercare` or `dropin`.
+
+## Forms
+
+The Enrollment, Contact and Employment forms post to `/api/forms`. The endpoint checks required fields, a honeypot field and a minimum fill time, plus Cloudflare Turnstile when it's configured. It then emails the lead through [Resend](https://resend.com) and redirects to the matching thank-you page. A resume (PDF or Word, up to 5 MB) is attached to the email.
+
+Set these on the Worker before launch:
+
+```bash
+npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put FORM_TO_EMAIL          # the center's inbox; still to be confirmed
+npx wrangler secret put TURNSTILE_SECRET_KEY   # optional
+```
+
+`FORM_FROM_EMAIL` is set in `wrangler.jsonc`. Its domain must be verified in Resend. To show the Turnstile widget, set `PUBLIC_TURNSTILE_SITE_KEY` at build time (see `.env.example`). Until email is configured, the forms show a "temporarily unavailable, please call 732-339-0021" page, so no lead is silently lost.
+
+For local testing, copy `.dev.vars.example` to `.dev.vars` and run `npm run preview`.
+
+## SEO and redirects
+
+- Each page has its own title, meta description, canonical URL and Open Graph tags (`src/data/site.ts`). Thank-you pages and the 404 page are `noindex`.
+- The `ChildCare` JSON-LD schema includes the name, address, phone, fax, geo coordinates, hours, Facebook and NAEYC membership.
+- `sitemap-index.xml` is generated at build time, and `robots.txt` points to it.
+- 301 redirects for old WordPress URLs are set in `astro.config.mjs` and built into `_redirects`. Query strings such as `gclid`, `utm_*` and `fbclid` are kept. See `docs/redirects.md`.
+
+## Before launch
+
+See `docs/launch-checklist.md`.

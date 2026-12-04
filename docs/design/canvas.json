@@ -1,0 +1,483 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-03T03:39:18Z"
+ },
+ "title": "Precious Butterflies Child Care — Website Rebuild",
+ "launch": {
+  "view": "canvas",
+  "page": "pages"
+ },
+ "pages": [
+  {
+   "id": "pages",
+   "name": "Pages"
+  },
+  {
+   "id": "components",
+   "name": "Components"
+  }
+ ],
+ "boards": {
+  "Home.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 7760,
+   "title": "Home — desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "HomeMobile.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 8000,
+   "title": "Home — mobile (part 1)"
+  },
+  "Program.dc.html": {
+   "x": 2150,
+   "y": 0,
+   "w": 1440,
+   "h": 4190,
+   "title": "Program template — Infants — desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ProgramMobile.dc.html": {
+   "x": 3670,
+   "y": 0,
+   "w": 390,
+   "h": 7780,
+   "title": "Program template — Infants — mobile"
+  },
+  "Safety.dc.html": {
+   "x": 4300,
+   "y": 0,
+   "w": 1440,
+   "h": 4620,
+   "title": "Safety — desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SafetyMobile.dc.html": {
+   "x": 5820,
+   "y": 0,
+   "w": 390,
+   "h": 7520,
+   "title": "Safety — mobile"
+  },
+  "About.dc.html": {
+   "x": 6450,
+   "y": 0,
+   "w": 1440,
+   "h": 7080,
+   "title": "About Us — desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AboutMobile.dc.html": {
+   "x": 7970,
+   "y": 0,
+   "w": 390,
+   "h": 8000,
+   "title": "About Us — mobile (part 1)"
+  },
+  "ParentInfo.dc.html": {
+   "x": 8600,
+   "y": 0,
+   "w": 1440,
+   "h": 5200,
+   "title": "Parent Info — desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ParentInfoMobile.dc.html": {
+   "x": 10120,
+   "y": 0,
+   "w": 390,
+   "h": 8000,
+   "title": "Parent Info — mobile (part 1)"
+  },
+  "Photos.dc.html": {
+   "x": 10750,
+   "y": 0,
+   "w": 1440,
+   "h": 3430,
+   "title": "Our Photos — desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PhotosMobile.dc.html": {
+   "x": 12270,
+   "y": 0,
+   "w": 390,
+   "h": 5090,
+   "title": "Our Photos — mobile"
+  },
+  "PhotosLightbox.dc.html": {
+   "x": 10750,
+   "y": 3630,
+   "w": 1440,
+   "h": 900,
+   "title": "Photos — lightbox open"
+  },
+  "Enroll.dc.html": {
+   "x": 12900,
+   "y": 0,
+   "w": 1440,
+   "h": 3560,
+   "title": "Enrollment / Schedule a Tour — desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "EnrollMobile.dc.html": {
+   "x": 14420,
+   "y": 0,
+   "w": 390,
+   "h": 6240,
+   "title": "Enrollment / Schedule a Tour — mobile"
+  },
+  "Contact.dc.html": {
+   "x": 15050,
+   "y": 0,
+   "w": 1440,
+   "h": 2360,
+   "title": "Contact & Location — desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ContactMobile.dc.html": {
+   "x": 16570,
+   "y": 0,
+   "w": 390,
+   "h": 4510,
+   "title": "Contact & Location — mobile"
+  },
+  "Employment.dc.html": {
+   "x": 17200,
+   "y": 0,
+   "w": 1440,
+   "h": 3250,
+   "title": "Employment — desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "EmploymentMobile.dc.html": {
+   "x": 18720,
+   "y": 0,
+   "w": 390,
+   "h": 4970,
+   "title": "Employment — mobile"
+  },
+  "Header.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 124,
+   "title": "Header (desktop; collapses to logo + call + menu on mobile)",
+   "page": "components",
+   "is_interactive": true
+  },
+  "Footer.dc.html": {
+   "x": 0,
+   "y": 244,
+   "w": 1440,
+   "h": 560,
+   "title": "Footer",
+   "page": "components"
+  },
+  "Programs.dc.html": {
+   "x": 19350,
+   "y": 0,
+   "w": 1440,
+   "h": 4400,
+   "title": "Programs overview — desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ProgramsMobile.dc.html": {
+   "x": 20870,
+   "y": 0,
+   "w": 390,
+   "h": 7600,
+   "title": "Programs overview — mobile"
+  },
+  "SummerCamp.dc.html": {
+   "x": 21500,
+   "y": 0,
+   "w": 1440,
+   "h": 3450,
+   "title": "Summer Camp (full page) — desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SummerCampMobile.dc.html": {
+   "x": 23020,
+   "y": 0,
+   "w": 390,
+   "h": 6100,
+   "title": "Summer Camp (full page) — mobile"
+  },
+  "ThankYou.dc.html": {
+   "x": 23650,
+   "y": 0,
+   "w": 1440,
+   "h": 1960,
+   "title": "Thank-you page — tour request — desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ThankYouMobile.dc.html": {
+   "x": 25170,
+   "y": 0,
+   "w": 390,
+   "h": 3560,
+   "title": "Thank-you page (tour, contact, job forms) — mobile"
+  },
+  "MobileMenu.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile menu (open)",
+   "page": "components"
+  },
+  "HomeMobile2.dc.html": {
+   "x": 1520,
+   "y": 8120,
+   "w": 390,
+   "h": 5540,
+   "title": "Home — mobile (part 2, continues)"
+  },
+  "ParentInfoMobile2.dc.html": {
+   "x": 10120,
+   "y": 8120,
+   "w": 390,
+   "h": 2211,
+   "title": "Parent Info — mobile (part 2, continues)"
+  },
+  "ThankYouContact.dc.html": {
+   "x": 23650,
+   "y": 2080,
+   "w": 1440,
+   "h": 1960,
+   "title": "Thank-you page — contact message — desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ThankYouJob.dc.html": {
+   "x": 23650,
+   "y": 4160,
+   "w": 1440,
+   "h": 1960,
+   "title": "Thank-you page — job application — desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ProgramToddlers.dc.html": {
+   "x": 2150,
+   "y": 4390,
+   "w": 1440,
+   "h": 4090,
+   "title": "Toddlers — desktop (same template)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ProgramPreschool.dc.html": {
+   "x": 2150,
+   "y": 8600,
+   "w": 1440,
+   "h": 4060,
+   "title": "Preschool — desktop (same template)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ProgramKindergarten.dc.html": {
+   "x": 2150,
+   "y": 12780,
+   "w": 1440,
+   "h": 4190,
+   "title": "Kindergarten — desktop (same template)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ProgramAfterCare.dc.html": {
+   "x": 2150,
+   "y": 17090,
+   "w": 1440,
+   "h": 4090,
+   "title": "After Care — desktop (same template)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ProgramDropIn.dc.html": {
+   "x": 2150,
+   "y": 21300,
+   "w": 1440,
+   "h": 4120,
+   "title": "Drop in Program — desktop (same template)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AboutMobile2.dc.html": {
+   "x": 7970,
+   "y": 8120,
+   "w": 390,
+   "h": 6557,
+   "title": "About Us — mobile (part 2, continues)"
+  },
+  "News.dc.html": {
+   "x": 25800,
+   "y": 0,
+   "w": 1440,
+   "h": 3560,
+   "title": "News and Updates — desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "NewsMobile.dc.html": {
+   "x": 27320,
+   "y": 0,
+   "w": 390,
+   "h": 6730,
+   "title": "News and Updates — mobile"
+  },
+  "ProgramToddlersMobile.dc.html": {
+   "x": 3670,
+   "y": 7900,
+   "w": 390,
+   "h": 7610,
+   "title": "Toddlers — mobile (same template)"
+  },
+  "ProgramPreschoolMobile.dc.html": {
+   "x": 3670,
+   "y": 15630,
+   "w": 390,
+   "h": 7360,
+   "title": "Preschool — mobile (same template)"
+  },
+  "ProgramKindergartenMobile.dc.html": {
+   "x": 3670,
+   "y": 23110,
+   "w": 390,
+   "h": 7730,
+   "title": "Kindergarten — mobile (same template)"
+  },
+  "ProgramAfterCareMobile.dc.html": {
+   "x": 3670,
+   "y": 30960,
+   "w": 390,
+   "h": 6860,
+   "title": "After Care — mobile (same template)"
+  },
+  "ProgramDropInMobile.dc.html": {
+   "x": 3670,
+   "y": 37940,
+   "w": 390,
+   "h": 7080,
+   "title": "Drop in Program — mobile (same template)"
+  },
+  "Privacy.dc.html": {
+   "x": 27950,
+   "y": 0,
+   "w": 1440,
+   "h": 2100,
+   "title": "Privacy Policy — desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PrivacyMobile.dc.html": {
+   "x": 29470,
+   "y": 0,
+   "w": 390,
+   "h": 3810,
+   "title": "Privacy Policy — mobile"
+  },
+  "NotFound.dc.html": {
+   "x": 30100,
+   "y": 0,
+   "w": 1440,
+   "h": 1370,
+   "title": "404 — page not found — desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "NotFoundMobile.dc.html": {
+   "x": 31620,
+   "y": 0,
+   "w": 390,
+   "h": 2560,
+   "title": "404 — page not found — mobile"
+  }
+ },
+ "order": [
+  "Home.dc.html",
+  "HomeMobile.dc.html",
+  "HomeMobile2.dc.html",
+  "Program.dc.html",
+  "ProgramMobile.dc.html",
+  "ProgramToddlers.dc.html",
+  "ProgramPreschool.dc.html",
+  "ProgramKindergarten.dc.html",
+  "ProgramAfterCare.dc.html",
+  "ProgramDropIn.dc.html",
+  "Safety.dc.html",
+  "SafetyMobile.dc.html",
+  "About.dc.html",
+  "AboutMobile.dc.html",
+  "AboutMobile2.dc.html",
+  "ParentInfo.dc.html",
+  "ParentInfoMobile.dc.html",
+  "ParentInfoMobile2.dc.html",
+  "Photos.dc.html",
+  "PhotosMobile.dc.html",
+  "PhotosLightbox.dc.html",
+  "Enroll.dc.html",
+  "EnrollMobile.dc.html",
+  "Contact.dc.html",
+  "ContactMobile.dc.html",
+  "Employment.dc.html",
+  "EmploymentMobile.dc.html",
+  "News.dc.html",
+  "NewsMobile.dc.html",
+  "Header.dc.html",
+  "Footer.dc.html",
+  "Programs.dc.html",
+  "ProgramsMobile.dc.html",
+  "SummerCamp.dc.html",
+  "SummerCampMobile.dc.html",
+  "ThankYou.dc.html",
+  "ThankYouMobile.dc.html",
+  "ThankYouJob.dc.html",
+  "ThankYouContact.dc.html",
+  "MobileMenu.dc.html",
+  "ProgramToddlersMobile.dc.html",
+  "ProgramPreschoolMobile.dc.html",
+  "ProgramKindergartenMobile.dc.html",
+  "ProgramAfterCareMobile.dc.html",
+  "ProgramDropInMobile.dc.html",
+  "Privacy.dc.html",
+  "PrivacyMobile.dc.html",
+  "NotFound.dc.html",
+  "NotFoundMobile.dc.html"
+ ],
+ "notes": {
+  "title": {
+   "x": 0,
+   "y": -320,
+   "text": "Precious Butterflies Child Care — website rebuild (Astro · Elementary theme)",
+   "kind": "title1",
+   "maxW": 32010
+  },
+  "legend": {
+   "x": -760,
+   "y": 0,
+   "w": 600,
+   "fill": "orange",
+   "text": "How to read this canvas\n\n• Each page: desktop (1440) on the left, mobile (390) on the right.\n• All copy comes from the current website (pages, testimonials, newsletters). No [CONFIRM] placeholders remain.\n• Photos come from the current site. The small gallery thumbnails were sharpened with AI upscaling (4×); the full-size originals can still replace them at build.\n• Every photo box is filled.\n• 23 more photos come from the center’s Facebook page (play time, field trip, Halloween, little firefighters, snack time), sharpened the same way. The gallery shows every photo whole, with no cropping.\n• Logo cut from the screenshot; use the original logo file at build for a sharp edge.\n\nPalette\nSunshine #fef08a (base) · Butter #fefce8 · Cream #fffdf5\nMonarch #c2501f (buttons, links) · Lilac #6d4fc2 (butterfly motif, accents)\nInk #2d2640 (text, footer)\n\nType: Fredoka 600 headings · Nunito body\n\nInteractive in Play: header Programs dropdown (hover or arrow), mobile menu button, Home FAQ, Photos filter, lightbox and Load more, form buttons open the matching thank-you page, and all links between pages. Downloads wait for the center’s real files.\n\nThe Program template shows Infants; Toddlers, Preschool, Kindergarten, After Care and Drop in Program use the same template with their own site content (desktop and mobile, below it). Summer Camp has its own page.\n\nPrivacy Policy is template text for the center to review. The 404 page shows for broken or old links."
+  }
+ },
+ "designSystems": []
+}

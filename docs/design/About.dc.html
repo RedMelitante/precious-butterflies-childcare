@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About Us — Precious Butterflies Child Care</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; background: #fffdf5; display: flex; flex-direction: column; font-family: Nunito, sans-serif; color: #2d2640">
+  <dc-import name="Header" active="about" hint-size="100%,124px"></dc-import>
+  <main>
+    <!-- HERO -->
+    <section style="padding: 64px 0 88px">
+      <div class="wrap g2">
+        <div style="display: flex; flex-direction: column; gap: 22px">
+          <span class="eyebrow" style="display: flex; gap: 10px; align-items: center"><svg width="22" height="22" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 16v20 M24 20C18 8 6 8 7 17c1 7 9 8 17 7 M24 20c6-12 18-12 17-3-1 7-9 8-17 7 M24 25c-7 1-13 6-10 11 3 4 8-1 10-6 M24 25c7 1 13 6 10 11-3 4-8-1-10-6 M24 16c-2-4-4-6-6-7 M24 16c2-4 4-6 6-7"></path></svg>About us</span>
+          <h1 class="h1">A warm place to learn and grow</h1>
+          <p class="lead">At Precious Butterflies we believe that education is the foundation a child needs in order to prepare for 1st grade and beyond.</p>
+          <p class="mute" style="font-size: 17px">Our teachers are certified by the State of New Jersey to teach Infants–Kindergarten. Precious Butterflies Childcare has small classroom sizes guaranteeing personal interaction between each student and their teacher. A proud member of NAEYC.</p>
+        </div>
+        <div style="position: relative">
+          <div aria-hidden="true" style="position: absolute; inset: -20px 30px -24px -20px; background: #fef08a; border-radius: 52% 48% 56% 44% / 46% 56% 44% 54%"></div>
+          <img src="../assets/images/mos-openhouse-b.jpg" alt="Families, teachers and children at the open house" style="display: block; width: 100%; object-fit: cover; height: auto; position: relative; border-radius: 36px; border: 6px solid #ffffff; box-sizing: border-box">
+        </div>
+      </div>
+    </section>
+
+    <!-- PHILOSOPHY -->
+    <section class="sec" style="background: #ffffff; border-top: 1px solid #ece5d3; border-bottom: 1px solid #ece5d3">
+      <div class="wrap">
+        <div class="sh">
+          <span class="ic l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg></span>
+          <h2 class="h2">Our Philosophy</h2>
+          <p class="lead">A good teacher is open-minded, understanding, and nurturing. Children learn at different paces, so teachers adjust to each child’s needs with varied lesson plans and methods.</p>
+        </div>
+        <div class="g3">
+          <sc-for list="{{ ideas }}" as="i" hint-placeholder-count="5">
+            <div class="card" style="display: flex; flex-direction: column; gap: 14px; background: #fffdf5">
+              <span class="ic {{ i.tint }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ i.icon }}"></path></svg></span>
+              <h3 class="h3">{{ i.t }}</h3>
+              <p class="mute" style="font-size: 16px">{{ i.d }}</p>
+            </div>
+          </sc-for>
+          <div style="background: #fef08a; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; justify-content: center; gap: 16px; position: relative; overflow: hidden">
+            <svg class="bfly" width="120" height="120" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="right: -16px; top: -16px; opacity: 0.3"><path d="M24 16v20 M24 20C18 8 6 8 7 17c1 7 9 8 17 7 M24 20c6-12 18-12 17-3-1 7-9 8-17 7 M24 25c-7 1-13 6-10 11 3 4 8-1 10-6 M24 25c7 1 13 6 10 11-3 4-8-1-10-6 M24 16c-2-4-4-6-6-7 M24 16c2-4 4-6 6-7"></path></svg>
+            <p style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 26px; line-height: 1.25; position: relative">In order to know where you are going, you must know from where you come.</p>
+            <p style="font-size: 15px; font-weight: 700; color: #4a4357">That’s why our lessons draw on each child’s culture and family.</p>
+          </div>
+        </div>
+        <div class="card" style="margin-top: 32px; padding: 40px; display: flex; flex-direction: column; gap: 16px; background: #fffdf5"><p style="font-size: 17px; line-height: 1.75; color: #3f3852">Precious Butterflies Childcare believes being a teacher is more than just being an educator. An outstanding teacher needs to be open minded, understanding, and nurturing. Every student learns at a different pace that needs to be taken into consideration. Making accommodations specifically to the needs of each child is necessary to ensure that the children are learning at each subject that is implemented. Despite the differences among children, they are all capable of learning. Proper lesson plans, and varied methodologies, make children learn at different paces which are more attainable for each child.</p><p style="font-size: 17px; line-height: 1.75; color: #3f3852; font-weight: 800">Every child learns at a different pace and in a variety of ways.</p><p style="font-size: 17px; line-height: 1.75; color: #3f3852"><em>Precious Butterflies</em> does not expect every child to understand a lesson when it is first presented. That is why there are re-teachings and other methodologies that make learning fun and different for the students to retain all of the information in a different way. <em>Precious Butterflies</em> has staff able to work one on one with your child to help and guide them through the daily activities. Children are able to learn through play during centers. This allows all of the students to work at their own pace.</p><p style="font-size: 17px; line-height: 1.75; color: #3f3852"><em>Precious Butterflies</em> believes that being flexible and organized at the same time is critical for success. Lesson plans or the daily routines may not always go according to plan. Flexibility allows the staff and children to have fun and enjoy the activities planned. Children come to school to learn and have fun. It is important for the children to feel comfortable and at ease when in the classroom. The children are able to come to the teacher with any problems or concerns without feeling scared. Nurturing the children to make them feel safe is very important. <em>Precious Butterflies</em> immerses children in a variety of different content areas in order to begin building their well-rounded, educated characters.</p><p style="font-size: 17px; line-height: 1.75; color: #3f3852">Precious Butterflies Childcare believes that children learn best at their own pace in a loving, nurturing environment. Children respond best when they are actively involved in a hands on approach. While preparing the students for all they need to succeed in school, the teacher is there to encourage, offer guidance, and empower the children.</p><p style="font-size: 17px; line-height: 1.75; color: #3f3852">At Precious Butterflies, there are materials which stimulate the mind, soothe, and ignite the spark for knowledge. Kids want to learn and explore. The various materials use all of the senses so young ones can read, manipulate, mold, and develop dexterity. We incorporate culture and family into our lessons because in order to know where you are going, you must know from where you come. That is part of what makes Precious Butterflies a place where children blossom.</p></div>
+      </div>
+    </section>
+
+    <!-- WHAT MAKES US DIFFERENT -->
+    <section class="sec">
+      <div class="wrap g2">
+        <img src="../assets/images/mos-crafting-9.jpg" alt="Children crafting on St. Patrick’s Day" style="display: block; width: 100%; object-fit: cover; height: auto; border-radius: 28px">
+        <div style="display: flex; flex-direction: column; gap: 22px">
+          <h2 class="h2">The people and practices behind every day</h2>
+          <ul style="display: flex; flex-direction: column; gap: 18px">
+            <sc-for list="{{ diff }}" as="d" hint-placeholder-count="4">
+              <li style="display: flex; gap: 16px; align-items: flex-start">
+                <span class="ic {{ d.tint }}" style="width: 48px; height: 48px; border-radius: 16px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ d.icon }}"></path></svg></span>
+                <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="font-size: 19px">{{ d.t }}</h3><p class="mute" style="font-size: 16px">{{ d.d }}</p></div>
+              </li>
+            </sc-for>
+          </ul>
+          <a class="tlink" href="Safety.dc.html">How we keep children safe<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14 M13 6l6 6-6 6"></path></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="sec" style="background: #fefce8; border-top: 1px solid #f3e8a6; border-bottom: 1px solid #f3e8a6">
+      <div class="wrap">
+        <div class="sh">
+          <span class="ic l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
+          <h2 class="h2">Testimonials</h2>
+          <p class="lead">What families say about Precious Butterflies Child Care.</p>
+        </div>
+        <div class="g2" style="gap: 24px; align-items: start">
+          <sc-for list="{{ quotes }}" as="q" hint-placeholder-count="4">
+            <figure class="card" style="margin: 0; display: flex; flex-direction: column; gap: 18px">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="#efe9fb" stroke="#6d4fc2" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h5v7H4z M4 11c0-3 1.5-5 5-6 M14 11h5v7h-5z M14 11c0-3 1.5-5 5-6"></path></svg>
+              <blockquote style="margin: 0; display: flex; flex-direction: column; gap: 12px; flex: 1"><sc-for list="{{ q.paras }}" as="t" hint-placeholder-count="3"><p style="font-size: 15px; line-height: 1.65; color: #3f3852">{{ t }}</p></sc-for></blockquote>
+              <figcaption style="display: flex; gap: 12px; align-items: center; border-top: 1px solid #ece5d3; padding-top: 16px">
+                <span style="width: 44px; height: 44px; border-radius: 50%; background: {{ q.bg }}; display: grid; place-items: center; font-family: Fredoka, sans-serif; font-weight: 600">{{ q.init }}</span>
+                <span style="display: flex; flex-direction: column"><span style="font-weight: 800">{{ q.name }}</span><span class="mute" style="font-size: 14px">Parent</span></span>
+              </figcaption>
+            </figure>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section style="padding: 96px 0">
+      <div class="wrap">
+        <div style="background: #fef08a; border-radius: 40px; padding: 64px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px">
+          <h2 class="h2" style="max-width: 640px">We’d love to meet your family</h2>
+          <p class="lead" style="color: #4a4357; max-width: 540px">Come see our classrooms and talk with our teachers. Space is limited.</p>
+          <div class="btns" style="justify-content: center; width: 100%; max-width: 520px">
+            <a class="btn btn-p" href="Enroll.dc.html">Schedule a Tour</a>
+            <a class="btn btn-o" href="tel:7323390021">Call 732-339-0021</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dc-import name="Footer" hint-size="100%,560px"></dc-import>
+  <div class="show-m" style="position: sticky; bottom: 0; z-index: 40; background: #fffdf5; border-top: 1px solid #ece5d3; padding: 10px 14px; gap: 10px; box-shadow: 0 -8px 24px rgba(45, 38, 64, 0.12)">
+    <a class="btn btn-o" href="tel:7323390021" style="flex: 1; min-height: 50px; padding: 0 12px">Call</a>
+    <a class="btn btn-p" href="Enroll.dc.html" style="flex: 1.6; min-height: 50px; padding: 0 12px">Schedule a Tour</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ideas = [
+      { tint: '', icon: 'M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20z M12 6v6l4 2', t: 'At their own pace', d: 'Children learn at different paces, so we adjust to each child: re-teaching when needed, working one-on-one, and learning through play at centers.' },
+      { tint: 'l', icon: 'M18 11V6a2 2 0 0 0-4 0 M14 10V4a2 2 0 0 0-4 0v2 M10 10.5V6a2 2 0 0 0-4 0v8a8 8 0 0 0 16 0v-4a2 2 0 0 0-4 0', t: 'Hands-on learning', d: 'Children learn best when they actively take part, not just watch and listen.' },
+      { tint: 'p', icon: 'M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20z M16 8l-2 6-6 2 2-6z', t: 'Teachers as guides', d: 'Open-minded, understanding and nurturing teachers encourage and build each child’s confidence, in a place where children feel safe sharing their problems.' },
+      { tint: '', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z', t: 'Learning through the senses', d: 'Multisensory materials let children read, handle and shape things, build fine motor skills and spark curiosity.' },
+      { tint: 'l', icon: 'M3 11l9-8 9 8v10H3z M9 21v-6h6v6', t: 'Culture and family', d: 'Lessons draw on each child’s cultural background and home life.' }
+    ];
+    const diff = [
+      { tint: '', icon: 'M22 9L12 4 2 9l10 5 10-5z M6 11v5c3 2.5 9 2.5 12 0v-5', t: 'Teachers certified by the State of New Jersey', d: 'Certified to teach infants through kindergarten.' },
+      { tint: 'l', icon: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z M22 21v-2a4 4 0 0 0-3-3.9 M16 3.1a4 4 0 0 1 0 7.8', t: 'Small class sizes', d: 'Small classes, with accommodations made for each child.' },
+      { tint: 'p', icon: 'M12 7c-2-2-6-2-7.5 1S4 16 7 19c1.5 1.5 3 1.5 5 .5 2 1 3.5 1 5-.5 3-3 4-8 2.5-11S14 5 12 7z M12 7c0-2 1-4 3-4', t: 'CACFP-approved meals', d: 'Healthy breakfast, lunch and snacks, plus nutrition activities for preschoolers.' },
+      { tint: '', icon: 'M12 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z M8.2 13.2L7 22l5-3 5 3-1.2-8.8', t: 'Proud member of NAEYC', d: 'The National Association for the Education of Young Children.' }
+    ];
+    const quotes = [
+      { name: "Thyria Caldwell", bg: "#fef08a", init: "T", paras: ["As a parent of two beautiful daughters, one of the most difficult decisions that you have to make is finding the “right” childcare. For me, it was important that the childcare facility is clean (smile) and provide the right “nurturing”, “encouraging” and “Safe” environment for my child to learn and grow.", "After visiting several childcare centers and becoming disappointed in what I was coming across. I took a chance and stopped in at facility that I happen to drive pass on my way home from work. I walked in and met with the Director. After meeting with her and touring the facility, I knew that I had finally found the right place for my daughter (who at the time was 2 ½ years old). The director took the time to answer my questions (believe me I had many), introduced me to the teacher and discussed the curriculum. She invited me to come back with my daughter to see how she liked the school. She absolutely loved it.", "My daughter has been at the center with the Amazing staff of assistants and teachers for almost 3 years. Even though my daughter will be leaving the school in the fall to attend Kindergarten, I couldn’t thank the staff at Precious Butterflies for all that they have done to prepare her for Kindergarten (and beyond).", "They have encouraged her love for school and challenged her to far exceed the expectations/skills that she will need for Kindergarten. My daughter is able to read, identified all her shapes, write her full name, do basic math and the list continues. Even though, it will be sad to leave the “extended” family that I have come to love in the fall, I know that the relationship will not end there. My daughter will be back to visit during her breaks and I will continue to recommend my friends/family/co-workers to the child care. If you are looking for an “extension” of your family where you know that your child will be loved, taken care of (as if they were one of their own child(ren) and encouraged to grow…look no further than Precious Butterflies Daycare. Your child will truly excel!"] },
+      { name: "The Clarke Family", bg: "#efe9fb", init: "C", paras: ["When I was asked to prepare a testimonial for Precious Butterflies, I answered YES! - Without hesitation. I have two children who attend the school and I have to say I am extremely pleased with the care and education they both receive. In the past, I’ve sent my children to child care centers that seem to not be in it for the reasons. I would pick them up and something just didn’t seem right! It was by chance I happen to be shopping and I met this lady that approached me and asked if I would be interested in attending an open house at her new school and I have to be honest the first thing I said to myself was “here we go again, another dingy childcare place that wants to take all my money” all the while telling her “Yes!, I would come”, but never showing up.", "Months went by, and one day I was in a somewhat of a jam and I needed a place to take my kids for a couple of hours, I saw this cute little school right down the road from my house so I decided to step in and the first thing I said to myself was “Wow! This place is frigging clean” and then BOOM! There was the lady from the store (karma right!). She remembered my name, my kids, and my husband! That to me said a lot! I was going for a one day drop of situation but after touring the school, speaking with the staff, and seeing how truly down to earth and encouraging everyone was, as well I couldn’t get over how clean and fresh smelling this place was! I ended up enrolling both my children.", "My daughter is 18 months and can say her name clearly and count up to 20- where do they do that at? Nowhere, but here! Thanks to Ms. Dani and Ms. Miriam. My son is now 4 years of age and is his entering a new path to Kindergarten, we recently had to drop him off on a day visits to The Wardlaw-Hartridge School for the final part of his application process and upon pick up all the teachers and Directors who tested and spoke with him were completely astonished by how well he spoke, how neat and well he wrote, and the fact that he could read! They asked him to draw a picture of his family, so he drew us in a building, and at the top he wrote “L B R E” and the teacher said is that supposed to be “Library”? he said “Yes!” and she said “WHOA!”. She spoke to me and said at 4 years old, for him to be able to sound out and attempt to do that, is pretty impressive. Although, it’s not spelt correct, the intentions and syllables are all there!", "They all asked me which school he came from and I was extremely proud to say Precious Butterflies Childcare and Learning Center; they just shook their head and were simply amazed with his development. I had to give just about all the credit to Ms. Alicia, his teacher because; I’ve never met someone who cared about teaching as much a she does. She goes above and beyond! I’ve always told her, to think of our children as her own - because she is their second mother. This school IS our extended family and we truly, truly love all the staff. And although, he will be starting a new chapter in his young life in a different place next year, we will never forget what they’ve done for him, and we can’t wait to see how much more our baby girl will continue to grow."] },
+      { name: "Jennifer Oliveira", bg: "#fde8dc", init: "J", paras: ["Precious Butterflies is a world class education center that should be commended for their outstanding curriculum and quality childcare program. My son was attending a daycare program through my employer at one of the large commercial centers. Although that facility had all the bells and whistles, it was severely lacking in its curriculum development and enrichment activities. My neighbor suggested that I check out Precious Butterflies and I am so happy that I did!", "Words cannot express how impressed I am with the center. The Director does a phenomenal job ensuring that there are diverse activities planned for the children in addition to their comprehensive academic curriculum. The center is impeccably clean on a consistent basis. I was shocked when I first walked in the center, as this was the first daycare that did not smell like a dirty diaper.", "When I first enrolled my son, he was 3 years old and not potty trained. Also, he has a speech disability which makes his articulation hard to understand. After only 1 week at Precious Butterflies, my son was fully potty trained and was speaking clearer and in complete sentences. I thought I was dreaming as it was too good to be true. However that speaks volumes to the individualized attention that each child receives at Precious Butterflies.", "The academic curriculum is well thought out and goes above and beyond to prepare children for kindergarten. My favorite part of the school beyond their exercises in reading, writing, and math are the fun activities and field trips that happen throughout the year. My son gets so excited for the special days like when the Cat in the Hat visits, or when they take a field trip to local points of interest. You really get a great value for the money that you pay. I would highly recommend Precious Butterflies to anyone looking for a solid educational foundation for their children. I just wish I knew about Precious Butterflies 3 years earlier!"] },
+      { name: "Tanya Roman", bg: "#fef08a", init: "T", paras: ["I searched many childcare centers before I came to Precious Butterflies. I knew on my first tour that this was center I was going to choose for my daughter. It was the cleanest center I went to! I also didn’t see any children crying and could tell that they were very happy. The children are always kept busy and my daughter loves it here! I also signed my oldest daughter up for Precious Butterflies Kool Kidz Summer Camp and so far she is having an absolute blast. She is always doing projects, playing games, and has made a bunch of new friends. I couldn’t be happier with Precious Butterflies."] }
+    ];
+    return { ideas, diff, quotes };
+  }
+}
+</script>
+</body>
+</html>

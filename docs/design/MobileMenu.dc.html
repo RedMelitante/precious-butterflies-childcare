@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mobile menu, open</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #fffdf5; font-family: Nunito, sans-serif; color: #2d2640; display: flex; flex-direction: column; overflow: hidden">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; min-height: 72px; box-sizing: border-box; border-bottom: 1px solid #ece5d3">
+    <a href="Home.dc.html" aria-label="Precious Butterflies Child Care, home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #2d2640">
+      <img src="../assets/images/logo.png" alt="" style="height: 50px; width: auto; flex: none; display: block">
+      <span style="display: flex; flex-direction: column; line-height: 1"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px">Precious Butterflies</span><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #6d4fc2; margin-top: 4px">Child Care</span></span>
+    </a>
+    <a href="Home.dc.html" aria-label="Close menu" style="text-decoration: none; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #2d2640; display: grid; place-items: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"></path></svg></a>
+  </div>
+  <nav aria-label="Main" style="flex: 1; overflow: hidden; padding: 12px 20px 0">
+    <ul style="display: flex; flex-direction: column">
+      <li style="border-bottom: 1px solid #ece5d3; padding-bottom: 12px">
+        <a href="Programs.dc.html" style="text-decoration: none; box-sizing: border-box; width: 100%; display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 0; background: transparent; border: 0; font: 600 22px Fredoka, sans-serif; color: #2d2640; cursor: pointer">Programs<span style="width: 34px; height: 34px; border-radius: 50%; background: #fef08a; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></span></a>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{ progs }}" as="p" hint-placeholder-count="8">
+            <a href="{{ p.href }}" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 14px; background: {{ p.bg }}; color: {{ p.fg }}; font-weight: 800; font-size: 15px; text-decoration: none">{{ p.t }}</a>
+          </sc-for>
+        </div>
+      </li>
+      <sc-for list="{{ links }}" as="l" hint-placeholder-count="6">
+        <li style="border-bottom: 1px solid #ece5d3"><a href="{{ l.href }}" style="display: flex; justify-content: space-between; align-items: center; min-height: 54px; font: 600 22px Fredoka, sans-serif; color: #2d2640; text-decoration: none">{{ l.t }}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c2501f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+      </sc-for>
+    </ul>
+  </nav>
+  <div style="padding: 16px 20px 22px; display: flex; flex-direction: column; gap: 10px; background: #fef08a; border-radius: 28px 28px 0 0">
+    <a class="btn btn-p" href="Enroll.dc.html" style="width: 100%">Schedule a Tour</a>
+    <a class="btn btn-o" href="tel:7323390021" style="width: 100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg>Call 732-339-0021</a>
+    <p style="text-align: center; font-size: 13px; font-weight: 700; color: #4a4357">2050 Woodbridge Ave., Edison, NJ 08817</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const w = { bg: '#ffffff', fg: '#2d2640' };
+    const progs = [
+      { t: 'Infants', href: 'Program.dc.html', ...w },
+      { t: 'Toddlers', href: 'ProgramToddlers.dc.html', ...w },
+      { t: 'Preschool', href: 'ProgramPreschool.dc.html', ...w },
+      { t: 'Kindergarten', href: 'ProgramKindergarten.dc.html', ...w },
+      { t: 'After Care', href: 'ProgramAfterCare.dc.html', ...w },
+      { t: 'Drop in', href: 'ProgramDropIn.dc.html', ...w },
+      { t: 'Summer Camp', href: 'SummerCamp.dc.html', ...w },
+      { t: 'All programs', href: 'Programs.dc.html', bg: '#2d2640', fg: '#fef08a' }
+    ];
+    const links = [
+      { t: 'Safety', href: 'Safety.dc.html' },
+      { t: 'Parent Info', href: 'ParentInfo.dc.html' },
+      { t: 'About', href: 'About.dc.html' },
+      { t: 'Photos', href: 'Photos.dc.html' },
+      { t: 'Contact', href: 'Contact.dc.html' },
+      { t: 'News and Updates', href: 'News.dc.html' }
+    ];
+    return { progs, links };
+  }
+}
+</script>
+</body>
+</html>
