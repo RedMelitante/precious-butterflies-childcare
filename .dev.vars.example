@@ -1,5 +1,4 @@
 # Copy to .dev.vars for local testing of the form endpoint with `npm run preview`.
-RESEND_API_KEY=
-FORM_TO_EMAIL=digitalservicesmaster@gmail.com
-FORM_FROM_EMAIL=Precious Butterflies Website <forms@preciousbutterflieschildcare.com>
+APPS_SCRIPT_URL=https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec
+APPS_SCRIPT_SECRET=
 TURNSTILE_SECRET_KEY=

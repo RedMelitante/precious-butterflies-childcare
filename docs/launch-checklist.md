@@ -6,12 +6,12 @@
 - [x] `ChildCare` schema, sitemap, robots.txt
 - [x] 301s for the old URLs found so far, keeping query strings (see `redirects.md`)
 - [x] The 9 Parent Info PDFs copied from the old site into `/files/`
-- [x] Real forms with honeypot, timing check and optional Turnstile, emailed through Resend
-- [x] Form submissions go to digitalservicesmaster@gmail.com (`FORM_TO_EMAIL` in `wrangler.jsonc`)
+- [x] Real forms with honeypot, timing check and optional Turnstile, emailed by Google Apps Script
+- [x] Form submissions go to digitalservicesmaster@gmail.com and are logged to a Google Sheet
 - [x] Images converted to WebP, lazy-loaded below the fold, with width and height set
 
 ## Needs the center or the account owner
-- [ ] Resend account and API key; verify the sending domain for `FORM_FROM_EMAIL`
+- [ ] Deploy the Apps Script from digitalservicesmaster@gmail.com and set `APPS_SCRIPT_URL` and `APPS_SCRIPT_SECRET` (see `apps-script/README.md`)
 - [ ] Optional: Turnstile site key (`PUBLIC_TURNSTILE_SITE_KEY`) and secret (`TURNSTILE_SECRET_KEY`)
 - [ ] Review the Privacy Policy text (it's a template)
 - [ ] Full weekly opening hours. The schema in `BaseLayout.astro` uses Mon–Fri 7am–6pm, taken from the drop-in hours

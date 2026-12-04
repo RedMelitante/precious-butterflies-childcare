@@ -1,11 +1,12 @@
-// Receives the Enrollment, Contact and Employment forms and emails each lead
-// to the center. Runs on the Cloudflare Worker (everything else is static).
+// Receives the Enrollment, Contact and Employment forms, checks them, and hands
+// each lead to the Google Apps Script in apps-script/Code.gs, which emails it from
+// the Gmail account that deployed it and logs it to a Google Sheet.
+// Runs on the Cloudflare Worker (everything else on the site is static).
 //
-// Worker settings (wrangler secret put / dashboard):
-//   RESEND_API_KEY        secret: API key for https://resend.com (email delivery)
-//   FORM_TO_EMAIL         where leads go (set in wrangler.jsonc: digitalservicesmaster@gmail.com)
-//   FORM_FROM_EMAIL       verified sender, e.g. "Website <forms@preciousbutterflieschildcare.com>"
-//   TURNSTILE_SECRET_KEY  optional secret: enables Cloudflare Turnstile checks
+// Worker secrets (npx wrangler secret put NAME):
+//   APPS_SCRIPT_URL       the Apps Script web app URL (ends in /exec)
+//   APPS_SCRIPT_SECRET    the FORM_SECRET printed by setup() in the Apps Script
+//   TURNSTILE_SECRET_KEY  optional: enables Cloudflare Turnstile checks
 //                         (set PUBLIC_TURNSTILE_SITE_KEY at build time to show the widget)
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
@@ -117,7 +118,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   const email = value(form.replyTo);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return errorPage('Please enter a valid email address.');
 
-  const attachments: { filename: string; content: string }[] = [];
+  const attachments: { filename: string; mimeType: string; content: string }[] = [];
   if (key === 'employment') {
     const file = data.get('aresume');
     if (file instanceof File && file.size > 0) {
@@ -126,45 +127,47 @@ export const POST: APIRoute = async ({ request, redirect }) => {
       const bytes = new Uint8Array(await file.arrayBuffer());
       let bin = '';
       for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-      attachments.push({ filename: file.name.replace(/[^\w.() -]/g, '_'), content: btoa(bin) });
+      attachments.push({ filename: file.name.replace(/[^\w.() -]/g, '_'), mimeType: file.type || 'application/octet-stream', content: btoa(bin) });
     }
   }
 
   const rows = form.fields
     .map(([name, label]) => [label, value(name)] as const)
     .filter(([, v]) => v !== '');
-  const text = rows.map(([l, v]) => `${l}: ${v}`).join('\n');
-  const html =
-    `<h2 style="font-family:sans-serif">${esc(form.subject)}</h2><table cellpadding="6" style="font-family:sans-serif;border-collapse:collapse">` +
-    rows
-      .map(
-        ([l, v]) =>
-          `<tr><th align="left" valign="top" style="border-bottom:1px solid #eee">${esc(l)}</th><td style="border-bottom:1px solid #eee;white-space:pre-wrap">${esc(v)}</td></tr>`,
-      )
-      .join('') +
-    '</table>';
 
-  if (!cfg.RESEND_API_KEY || !cfg.FORM_TO_EMAIL || !cfg.FORM_FROM_EMAIL) {
-    console.error('[forms] Email delivery is not configured (RESEND_API_KEY, FORM_TO_EMAIL, FORM_FROM_EMAIL).');
+  if (!cfg.APPS_SCRIPT_URL || !cfg.APPS_SCRIPT_SECRET) {
+    console.error('[forms] Email delivery is not configured (APPS_SCRIPT_URL, APPS_SCRIPT_SECRET).');
     return errorPage('Our online form is temporarily unavailable.', 503);
   }
 
   const name = value('cname') || value('p1name') || value('aname');
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${cfg.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      from: cfg.FORM_FROM_EMAIL,
-      to: cfg.FORM_TO_EMAIL.split(',').map((s) => s.trim()),
-      reply_to: email,
-      subject: `${form.subject}${name ? `: ${name}` : ''}`,
-      text,
-      html,
-      attachments: attachments.length ? attachments : undefined,
-    }),
-  });
-  if (!res.ok) {
-    console.error('[forms] Resend error', res.status, await res.text());
+  let result: { ok?: boolean; error?: string } = {};
+  try {
+    // Apps Script answers with a redirect to the result, which fetch follows.
+    const res = await fetch(cfg.APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        secret: cfg.APPS_SCRIPT_SECRET,
+        form: key,
+        subject: `${form.subject}${name ? `: ${name}` : ''}`,
+        replyTo: email,
+        rows,
+        attachments,
+      }),
+      redirect: 'follow',
+    });
+    const body = await res.text();
+    try {
+      result = JSON.parse(body);
+    } catch {
+      result = { ok: false, error: `HTTP ${res.status}: ${body.slice(0, 200)}` };
+    }
+  } catch (err) {
+    result = { ok: false, error: String(err) };
+  }
+  if (!result.ok) {
+    console.error('[forms] Apps Script error', result.error);
     return errorPage('Something went wrong on our side.', 502);
   }
 

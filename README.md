@@ -42,18 +42,22 @@ All six program pages share `Program.astro`. Choose one with the `program` prop:
 
 ## Forms
 
-The Enrollment, Contact and Employment forms post to `/api/forms`. The endpoint checks required fields, a honeypot field and a minimum fill time, plus Cloudflare Turnstile when it's configured. It then emails the lead through [Resend](https://resend.com) and redirects to the matching thank-you page. A resume (PDF or Word, up to 5 MB) is attached to the email.
+The Enrollment, Contact and Employment forms post to `/api/forms` on the Worker. The endpoint checks required fields, a honeypot field and a minimum fill time, plus Cloudflare Turnstile when it's configured. It then passes the lead to a **Google Apps Script** (`apps-script/Code.gs`), which:
 
-Set these on the Worker before launch:
+- emails it to **digitalservicesmaster@gmail.com** from that same Gmail account, with the visitor's email as reply-to and any resume (PDF or Word, up to 5 MB) attached;
+- adds a row to a "Precious Butterflies Website Leads" Google Sheet, so there's a record of every lead.
+
+The visitor then lands on the matching thank-you page. Until the Apps Script is connected, the forms show a "temporarily unavailable, please call 732-339-0021" page, so no lead is silently lost.
+
+Setup takes about 5 minutes: follow `apps-script/README.md`, then set the two Worker secrets it gives you:
 
 ```bash
-npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put APPS_SCRIPT_URL
+npx wrangler secret put APPS_SCRIPT_SECRET
 npx wrangler secret put TURNSTILE_SECRET_KEY   # optional
 ```
 
-Submissions are emailed to **digitalservicesmaster@gmail.com** (`FORM_TO_EMAIL` in `wrangler.jsonc`; comma-separate to add more addresses). `FORM_FROM_EMAIL` is also set in `wrangler.jsonc`. Its domain must be verified in Resend. To show the Turnstile widget, set `PUBLIC_TURNSTILE_SITE_KEY` at build time (see `.env.example`). Until email is configured, the forms show a "temporarily unavailable, please call 732-339-0021" page, so no lead is silently lost.
-
-For local testing, copy `.dev.vars.example` to `.dev.vars` and run `npm run preview`.
+To show the Turnstile widget, set `PUBLIC_TURNSTILE_SITE_KEY` at build time (see `.env.example`). For local testing, copy `.dev.vars.example` to `.dev.vars` and run `npm run preview`.
 
 ## SEO and redirects
 

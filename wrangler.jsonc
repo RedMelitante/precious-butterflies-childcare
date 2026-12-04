@@ -9,14 +9,10 @@
     "binding": "ASSETS",
     "directory": "./dist"
   },
-  "observability": { "enabled": true },
-  "vars": {
-    // Inbox that receives every form submission (comma-separate to add more addresses).
-    "FORM_TO_EMAIL": "digitalservicesmaster@gmail.com",
-    // Verified sender for form emails (the domain must be verified in Resend).
-    "FORM_FROM_EMAIL": "Precious Butterflies Website <forms@preciousbutterflieschildcare.com>"
-    // RESEND_API_KEY and TURNSTILE_SECRET_KEY are set as secrets:
-    //   npx wrangler secret put RESEND_API_KEY
-    //   npx wrangler secret put TURNSTILE_SECRET_KEY   (optional)
-  }
+  "observability": { "enabled": true }
+  // Form emails are sent by the Google Apps Script in apps-script/ (to digitalservicesmaster@gmail.com).
+  // Set its URL and shared secret as Worker secrets (see apps-script/README.md):
+  //   npx wrangler secret put APPS_SCRIPT_URL
+  //   npx wrangler secret put APPS_SCRIPT_SECRET
+  //   npx wrangler secret put TURNSTILE_SECRET_KEY   (optional)
 }
