@@ -13,7 +13,7 @@
   },
   "observability": { "enabled": true },
   "vars": {
-    // Google Apps Script web app that emails form leads to redmelitante@gmail.com
+    // Google Apps Script web app that emails form leads to jennie@digitalservicesmaster.com
     // (apps-script/Code.gs, deployed from that account). It rejects requests without the secret.
     "APPS_SCRIPT_URL": "https://script.google.com/macros/s/AKfycbwCvrQZl4idwkMhc_wzo9F6h5JCt97GoERy0G29mWnob_Put6AHBZEDpUQhhCkvmfDWfQ/exec"
   }
