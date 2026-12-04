@@ -5,6 +5,7 @@ export const SITE = {
   phoneE164: '+17323390021',
   fax: '848-202-1333',
   email: 'preciousbutterflieschildcare@gmail.com',
+  email: 'preciousbutterflieschildcare@gmail.com',
   facebook: 'https://www.facebook.com/PreciousButterflies',
   address: {
     street: '2050 Woodbridge Ave.',
