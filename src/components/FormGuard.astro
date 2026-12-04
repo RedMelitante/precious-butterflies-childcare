@@ -1,0 +1,37 @@
+---
+// Hidden fields shared by every form: which form it is, a honeypot for bots,
+// the time the page was rendered, and (when a site key is configured) a
+// Cloudflare Turnstile challenge. Checked again by src/pages/api/forms.ts.
+interface Props {
+  form: 'enroll' | 'contact' | 'employment';
+}
+const { form } = Astro.props;
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+---
+<input type="hidden" name="_form" value={form} />
+<input type="hidden" name="_t" data-form-time />
+<div class="sr-only" aria-hidden="true">
+  <label for={`website-${form}`}>Leave this field empty</label>
+  <input id={`website-${form}`} type="text" name="website" tabindex="-1" autocomplete="off" />
+</div>
+{siteKey && (
+  <>
+    <div class="cf-turnstile" data-sitekey={siteKey} data-theme="light"></div>
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  </>
+)}
+<script>
+  document.querySelectorAll<HTMLInputElement>('[data-form-time]').forEach((el) => {
+    el.value = String(Date.now());
+  });
+  document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form) => {
+    form.addEventListener('submit', () => {
+      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if (btn) {
+        btn.disabled = true;
+        btn.style.opacity = '0.7';
+        btn.textContent = 'Sending…';
+      }
+    });
+  });
+</script>

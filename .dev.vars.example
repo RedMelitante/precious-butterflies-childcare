@@ -1,0 +1,5 @@
+# Copy to .dev.vars for local testing of the form endpoint with `npm run preview`.
+RESEND_API_KEY=
+FORM_TO_EMAIL=
+FORM_FROM_EMAIL=Precious Butterflies Website <forms@preciousbutterflieschildcare.com>
+TURNSTILE_SECRET_KEY=

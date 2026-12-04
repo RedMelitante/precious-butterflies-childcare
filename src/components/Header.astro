@@ -1,0 +1,186 @@
+---
+// Generated from docs/design/Header.dc.html (Claude Design handoff), then edited by hand.
+import { DCLogic } from '../lib/dc';
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { dd: false, m: false };
+  }
+  renderVals() {
+    const a = this.props.active ?? 'none';
+    const menu = this.props.menu ?? false;
+    const items = [
+      ['programs', 'Programs', '/programs/', true],
+      ['safety', 'Safety', '/safety/'],
+      ['parent', 'Parent Info', '/parent-info/'],
+      ['about', 'About', '/about/'],
+      ['photos', 'Photos', '/photos/'],
+      ['contact', 'Contact', '/contact/']
+    ];
+    const ddOpen = menu || this.state.dd;
+    const nav = items.map(([k, label, href, dd]) => ({
+      label, href, dd: !!dd, open: !!dd && ddOpen, bg: k === a ? '#fef08a' : 'transparent',
+      enter: dd ? () => this.setState({ dd: true }) : undefined,
+      leave: dd ? () => this.setState({ dd: false }) : undefined
+    }));
+    const progs = [
+      { t: 'Infants', href: '/programs/infants/', s: 'Our smallest treasures', tint: '', bg: '#fefce8', icon: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z M9 11h.01 M15 11h.01 M9.5 15c1.5 1.2 3.5 1.2 5 0 M12 3c-1.2 1.5-.4 3 1.2 3' },
+      { t: 'Toddlers', href: '/programs/toddlers/', s: 'Sign language every day', tint: 'l', bg: 'transparent', icon: 'M3 13h8v8H3z M17 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z M7 3l4 7H3z M17 14l4 7h-8z' },
+      { t: 'Preschool', href: '/programs/preschool/', s: 'Becoming a “Big Kid”', tint: 'p', bg: 'transparent', icon: 'M17 3l4 4L8 20H4v-4L17 3z M14 6l4 4' },
+      { t: 'Kindergarten', href: '/programs/kindergarten/', s: 'Common Core standards', tint: '', bg: 'transparent', icon: 'M2 5h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z M22 5h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z' },
+      { t: 'After Care', href: '/programs/after-care/', s: 'Ages 5 to 12, until 6pm', tint: 'l', bg: 'transparent', icon: 'M5 10a7 7 0 0 1 14 0v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z M9 6V4a3 3 0 0 1 6 0v2 M8 21v-5h8v5' },
+      { t: 'Drop in Program', href: '/programs/drop-in/', s: 'Ages 1 to 12, 7am to 6pm', tint: 'p', bg: 'transparent', icon: 'M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20z M12 6v6l4 2' },
+      { t: 'Summer Camp', href: '/programs/summer-camp/', s: 'Summer break program', tint: '', bg: 'transparent', icon: 'M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z M12 2v2 M12 20v2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M2 12h2 M20 12h2 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4' }
+    ];
+    const w = { bg: '#ffffff', fg: '#2d2640' };
+    const mProgs = progs.map((p) => ({ t: p.t === 'Drop in Program' ? 'Drop in' : p.t, href: p.href, ...w }))
+      .concat([{ t: 'All programs', href: '/programs/', bg: '#2d2640', fg: '#fef08a' }]);
+    const mLinks = items.slice(1).map(([k, t, href]) => ({ t, href })).concat([{ t: 'News and Updates', href: '/news/' }]);
+    const m = this.state.m;
+    return {
+      nav, progs, mProgs, mLinks,
+      ddExp: ddOpen ? 'true' : 'false',
+      ddIcon: ddOpen ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6',
+      toggleDd: () => this.setState({ dd: !this.state.dd }),
+      mOpen: m,
+      mExp: m ? 'true' : 'false',
+      mLabel: m ? 'Close menu' : 'Open menu',
+      mIcon: m ? 'M6 6l12 12 M18 6L6 18' : 'M4 7h16 M4 12h16 M4 17h16',
+      mBg: m ? '#2d2640' : '#ffffff',
+      mFg: m ? '#ffffff' : '#2d2640',
+      toggleM: () => this.setState({ m: !m })
+    };
+  }
+}
+
+const __props = { ...{"active":"none","menu":false}, ...Astro.props };
+const __v = { ...__props, ...new Component(__props).renderVals() };
+const { nav, progs, mProgs, mLinks, mOpen, ddExp, ddIcon, mExp, mLabel, mBg, mFg, mIcon } = __v;
+---
+<header data-site-header style="position: sticky; top: 0; z-index: 50; width: 100%; font-family: Nunito, sans-serif; color: #2d2640; background: #fffdf5">
+  <div class="hide-m" style="background: #2d2640; color: #f4effd; font-size: 14px; font-weight: 700">
+    <div class="wrap" style="display: flex; justify-content: space-between; align-items: center; height: 40px; gap: 24px">
+      <div style="display: flex; gap: 28px; align-items: center">
+        <span style="display: flex; gap: 8px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fef08a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z M12 7a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"></path></svg>2050 Woodbridge Ave., Edison, NJ 08817</span>
+        <span style="display: flex; gap: 8px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fef08a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20z M12 6v6l4 2"></path></svg>Now Enrolling Infant – Kindergarten!</span>
+      </div>
+      <div style="display: flex; gap: 22px; align-items: center">
+        <a href="/news/" style="color: #f4effd; text-decoration: none">News &amp; Updates</a>
+        <a href="tel:7323390021" style="color: #fef08a; text-decoration: none; display: flex; gap: 8px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg>732-339-0021</a>
+        <a href="https://www.facebook.com/PreciousButterflies" aria-label="Precious Butterflies Child Care on Facebook" style="color: #f4effd; display: flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+      </div>
+    </div>
+  </div>
+  <div style="border-bottom: 1px solid #ece5d3; background: #fffdf5">
+    <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; min-height: 84px; gap: 20px">
+      <a href="/" aria-label="Precious Butterflies Child Care, home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #2d2640">
+        <img width="428" height="324" src="/images/logo.webp" alt="" style="height: 60px; width: auto; flex: none; display: block">
+        <span style="display: flex; flex-direction: column; line-height: 1">
+          <span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 23px">Precious Butterflies</span>
+          <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #6d4fc2; margin-top: 5px">Child Care · Edison, NJ</span>
+        </span>
+      </a>
+      <nav class="hide-m" aria-label="Main">
+        <ul style="display: flex; gap: 4px; align-items: center">
+          {(nav).map((n) => (<Fragment>
+            <li style={`position: relative; display: flex; align-items: center; border-radius: 999px; background: ${n.bg}`} data-dd={n.dd ? "" : undefined}>
+              <a href={n.href} style="display: flex; align-items: center; padding: 10px 15px; border-radius: 999px; text-decoration: none; font-weight: 800; font-size: 16px; color: #2d2640">{n.label}</a>
+              {(n.dd) && (<Fragment><button type="button" data-dd-toggle aria-expanded={ddExp} aria-label="Show all programs" style="margin-left: -12px; width: 32px; height: 40px; border: 0; background: transparent; display: grid; place-items: center; color: #2d2640; cursor: pointer; border-radius: 999px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dd-icon d={ddIcon}></path></svg></button></Fragment>)}
+              {(n.dd) && (<Fragment><div data-dd-panel hidden={!n.open}>
+                <div style="position: absolute; top: 100%; left: -12px; padding-top: 10px; z-index: 60">
+                <div style="width: 560px; background: #ffffff; border: 1px solid #ece5d3; border-radius: 24px; box-shadow: 0 24px 48px rgba(45, 38, 64, 0.14); padding: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; z-index: 60">
+                  {(progs).map((p) => (<Fragment>
+                    <a href={p.href} style={`display: flex; gap: 12px; align-items: center; padding: 10px; border-radius: 16px; text-decoration: none; color: #2d2640`} class="dd-item">
+                      <span class={`ic ${p.tint}`} style="width: 44px; height: 44px; border-radius: 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={p.icon}></path></svg></span>
+                      <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 800; font-size: 16px">{p.t}</span><span style="font-size: 13px; color: #5d566b; font-weight: 600">{p.s}</span></span>
+                    </a>
+                  </Fragment>))}
+                  <a href="/programs/" style="grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; margin-top: 6px; padding: 12px 14px; border-radius: 16px; background: #2d2640; color: #fef08a; font-weight: 800; text-decoration: none">Compare all programs<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14 M13 6l6 6-6 6"></path></svg></a>
+                </div>
+                </div>
+              </div></Fragment>)}
+            </li>
+          </Fragment>))}
+        </ul>
+      </nav>
+      <a class="btn btn-p btn-sm hide-m" href="/enroll/">Schedule a Tour</a>
+      <div class="show-m" style="gap: 8px; align-items: center">
+        <a href="tel:7323390021" aria-label="Call 732-339-0021" style="width: 46px; height: 46px; border-radius: 50%; background: #fef08a; display: grid; place-items: center; color: #2d2640"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg></a>
+        <button type="button" data-m-toggle aria-expanded={mExp} aria-label={mLabel} style={`width: 46px; height: 46px; border-radius: 50%; border: 2px solid #2d2640; background: ${mBg}; display: grid; place-items: center; color: ${mFg}; cursor: pointer`}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path data-m-icon d={mIcon}></path></svg></button>
+      </div>
+    </div>
+  </div>
+  <div data-m-menu hidden={!mOpen}>
+    <div class="show-m" role="dialog" aria-label="Menu" style="position: absolute; top: 100%; left: 0; right: 0; z-index: 70; flex-direction: column; background: #fffdf5; border-bottom: 1px solid #ece5d3; box-shadow: 0 28px 40px rgba(45, 38, 64, 0.2)">
+      <nav aria-label="Mobile" style="padding: 8px 20px 0">
+        <span style="display: block; font: 600 22px Fredoka, sans-serif; padding: 12px 0 10px">Programs</span>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-bottom: 14px; border-bottom: 1px solid #ece5d3">
+          {(mProgs).map((p) => (<Fragment>
+            <a href={p.href} style={`display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 14px; border: 1px solid #ece5d3; background: ${p.bg}; color: ${p.fg}; font-weight: 800; font-size: 15px; text-decoration: none`}>{p.t}</a>
+          </Fragment>))}
+        </div>
+        <ul style="display: flex; flex-direction: column">
+          {(mLinks).map((l) => (<Fragment>
+            <li style="border-bottom: 1px solid #ece5d3"><a href={l.href} style="display: flex; justify-content: space-between; align-items: center; min-height: 54px; font: 600 22px Fredoka, sans-serif; color: #2d2640; text-decoration: none">{l.t}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c2501f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+          </Fragment>))}
+        </ul>
+      </nav>
+      <div style="margin-top: 16px; padding: 16px 20px 22px; display: flex; flex-direction: column; gap: 10px; background: #fef08a; border-radius: 28px 28px 0 0">
+        <a class="btn btn-p" href="/enroll/" style="width: 100%">Schedule a Tour</a>
+        <a class="btn btn-o" href="tel:7323390021" style="width: 100%">Call 732-339-0021</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style is:global>
+  [data-site-header] .dd-item:hover,
+  [data-site-header] .dd-item:focus-visible { background: #fefce8; }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  if (header) {
+    // Programs dropdown: opens on hover or with the arrow button.
+    const OPEN = 'M6 15l6-6 6 6';
+    const CLOSED = 'M6 9l6 6 6-6';
+    const li = header.querySelector<HTMLElement>('[data-dd]');
+    const panel = header.querySelector<HTMLElement>('[data-dd-panel]');
+    const btn = header.querySelector<HTMLButtonElement>('[data-dd-toggle]');
+    const icon = header.querySelector<SVGPathElement>('[data-dd-icon]');
+    const setDd = (open: boolean) => {
+      if (!panel || !btn || !icon) return;
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      icon.setAttribute('d', open ? OPEN : CLOSED);
+    };
+    li?.addEventListener('mouseenter', () => setDd(true));
+    li?.addEventListener('mouseleave', () => setDd(false));
+    btn?.addEventListener('click', () => setDd(!!panel?.hidden));
+    li?.addEventListener('focusout', (e) => {
+      if (!li.contains(e.relatedTarget as Node)) setDd(false);
+    });
+
+    // Mobile menu
+    const mBtn = header.querySelector<HTMLButtonElement>('[data-m-toggle]');
+    const mMenu = header.querySelector<HTMLElement>('[data-m-menu]');
+    const mIcon = header.querySelector<SVGPathElement>('[data-m-icon]');
+    const setM = (open: boolean) => {
+      if (!mBtn || !mMenu || !mIcon) return;
+      mMenu.hidden = !open;
+      mBtn.setAttribute('aria-expanded', String(open));
+      mBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      mBtn.style.background = open ? '#2d2640' : '#ffffff';
+      mBtn.style.color = open ? '#ffffff' : '#2d2640';
+      mIcon.setAttribute('d', open ? 'M6 6l12 12 M18 6L6 18' : 'M4 7h16 M4 12h16 M4 17h16');
+    };
+    mBtn?.addEventListener('click', () => setM(!!mMenu?.hidden));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (panel && !panel.hidden) { setDd(false); btn?.focus(); }
+      if (mMenu && !mMenu.hidden) { setM(false); mBtn?.focus(); }
+    });
+  }
+</script>

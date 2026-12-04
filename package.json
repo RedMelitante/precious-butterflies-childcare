@@ -1,0 +1,26 @@
+{
+  "name": "precious-butterflies-child-care",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "images": "node scripts/optimize-images.mjs",
+    "dev": "npm run images && astro dev",
+    "build": "npm run images && astro build",
+    "preview": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^14.4.10",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "wrangler": "^4.171.0"
+  },
+  "description": "Precious Butterflies Child Care website (Astro, deployed to a Cloudflare Worker)",
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parent Info — Precious Butterflies Child Care</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; background: #fffdf5; display: flex; flex-direction: column; font-family: Nunito, sans-serif; color: #2d2640">
+  <dc-import name="Header" active="parent" hint-size="100%,124px"></dc-import>
+  <main>
+    <!-- HERO + HUB -->
+    <section style="padding: 64px 0 80px">
+      <div class="wrap">
+        <div class="sh" style="margin-bottom: 44px">
+          <span class="ic l" style="width: 64px; height: 64px; border-radius: 20px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z M22 21v-2a4 4 0 0 0-3-3.9 M16 3.1a4 4 0 0 1 0 7.8"></path></svg></span>
+          <h1 class="h1">Parent Info</h1>
+          <p class="lead">Calendars, newsletters, forms and health information, all in one place.</p>
+        </div>
+        <div class="g3" style="gap: 16px">
+          <sc-for list="{{ hub }}" as="h" hint-placeholder-count="6">
+            <a href="#{{ h.id }}" class="card" style="display: flex; gap: 18px; align-items: center; padding: 22px 24px; text-decoration: none; color: #2d2640">
+              <span class="ic {{ h.tint }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ h.icon }}"></path></svg></span>
+              <span style="display: flex; flex-direction: column; gap: 2px; flex: 1"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px">{{ h.t }}</span><span class="mute" style="font-size: 14px; font-weight: 600">{{ h.s }}</span></span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c2501f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14 M13 6l6 6-6 6"></path></svg>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALENDARS + NEWSLETTERS -->
+    <section style="padding: 80px 0; background: #ffffff; border-top: 1px solid #ece5d3">
+      <div class="wrap g2" style="align-items: start; gap: 40px">
+        <div id="calendars" style="display: flex; flex-direction: column; gap: 22px">
+          <div style="display: flex; gap: 14px; align-items: center"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4"></path></svg></span><h2 style="font-size: 34px">Calendars</h2></div>
+          <div class="card" style="display: flex; flex-direction: column; gap: 12px; padding: 26px">
+            <h3 class="h3">Calendars</h3>
+            <ul style="display: flex; flex-direction: column; gap: 10px"><li style="display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 14px; border: 1px solid #ece5d3; border-radius: 16px; background: #fffdf5"><span style="font-weight: 800">2015–2016 Calendar</span><a class="btn btn-o btn-sm" href="https://www.preciousbutterflieschildcare.com/wp-content/uploads/2016/02/2015-2016-Calendar.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12 M7 10l5 5 5-5 M5 21h14"></path></svg>PDF</a></li><li style="display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 14px; border: 1px solid #ece5d3; border-radius: 16px; background: #fffdf5"><span style="font-weight: 800">February 2016 Calendar</span><a class="btn btn-o btn-sm" href="https://www.preciousbutterflieschildcare.com/wp-content/uploads/2013/01/February-Calendar-2016.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12 M7 10l5 5 5-5 M5 21h14"></path></svg>PDF</a></li><li style="display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 14px; border: 1px solid #ece5d3; border-radius: 16px; background: #fffdf5"><span style="font-weight: 800">March 2016 Calendar</span><a class="btn btn-o btn-sm" href="https://www.preciousbutterflieschildcare.com/wp-content/uploads/2013/01/March-Calendar-2016.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12 M7 10l5 5 5-5 M5 21h14"></path></svg>PDF</a></li></ul>
+          </div>
+          <div class="card" style="display: flex; flex-direction: column; gap: 12px; padding: 26px">
+            <h3 class="h3">Summer Camp calendar</h3>
+            <p class="mute" style="font-size: 16px">The Summer Camp Calendar and Readiness Checklist are on the Summer Camp page.</p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap"><a class="btn btn-o btn-sm" href="SummerCamp.dc.html">Go to Summer Camp</a></div>
+          </div>
+        </div>
+        <div id="newsletters" style="display: flex; flex-direction: column; gap: 22px">
+          <div style="display: flex; gap: 14px; align-items: center"><span class="ic l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3z M3 6l9 7 9-7"></path></svg></span><h2 style="font-size: 34px">Newsletters</h2></div>
+          <p class="mute" style="font-size: 16px">“Under Our Wings,” our newsletter for parents, and other news and updates. <a href="News.dc.html" style="font-weight: 800">See all news</a></p>
+          <ul style="display: flex; flex-direction: column; gap: 12px">
+            <sc-for list="{{ news }}" as="n" hint-placeholder-count="4">
+              <li style="display: flex; gap: 16px; align-items: center; padding: 16px 18px; border: 1px solid #ece5d3; border-radius: 20px; background: #fffdf5">
+                <span class="ic l" style="width: 44px; height: 44px; border-radius: 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 13h8 M8 17h6"></path></svg></span>
+                <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 800">{{ n.t }}</span><span class="mute" style="font-size: 14px">{{ n.d }}</span></span>
+                <a class="tlink" href="News.dc.html" aria-label="Read {{ n.t }}">Read</a>
+              </li>
+            </sc-for>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMS & DOCUMENTS -->
+    <section id="forms" class="sec">
+      <div class="wrap">
+        <div class="sh">
+          <span class="ic p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M12 18v-6 M9 15l3 3 3-3"></path></svg></span>
+          <h2 class="h2">Forms &amp; Documents</h2>
+          <p class="lead">Download, fill in and bring to the center, or ask us for a printed copy.</p>
+        </div>
+        <div style="max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px">
+          <sc-for list="{{ docGroups }}" as="g" hint-placeholder-count="2">
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <h3 style="font-size: 20px; color: #6d4fc2">{{ g.t }}</h3>
+              <ul style="display: flex; flex-direction: column; gap: 10px">
+                <sc-for list="{{ g.items }}" as="d" hint-placeholder-count="3">
+                  <li style="display: flex; gap: 18px; align-items: center; flex-wrap: wrap; padding: 18px 20px; background: #ffffff; border: 1px solid #ece5d3; border-radius: 22px">
+                    <span class="ic p" style="width: 48px; height: 48px; border-radius: 14px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 13h8 M8 17h6"></path></svg></span>
+                    <span style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 800; font-size: 17px">{{ d.t }}</span><span class="mute" style="font-size: 14px">{{ d.d }}</span></span>
+                    <span style="font-size: 13px; font-weight: 800; color: #5d566b; background: #f4efe2; padding: 4px 10px; border-radius: 8px">PDF</span>
+                    <a class="btn btn-o btn-sm" href="{{ d.url }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12 M7 10l5 5 5-5 M5 21h14"></path></svg>Download</a>
+                  </li>
+                </sc-for>
+              </ul>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="resources" class="sec" style="background: #fefce8; border-top: 1px solid #f3e8a6; border-bottom: 1px solid #f3e8a6">
+      <div class="wrap">
+        <div class="sh">
+          <span class="ic l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7 M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"></path></svg></span>
+          <h2 class="h2">Resources</h2>
+          <p class="lead">Trusted organizations for parents of young children.</p>
+        </div>
+        <div class="g3" style="gap: 16px">
+          <sc-for list="{{ resources }}" as="r" hint-placeholder-count="7">
+            <a href="{{ r.url }}" style="display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; background: #ffffff; border: 1px solid #ece5d3; border-radius: 22px; text-decoration: none; color: #2d2640">
+              <span style="display: flex; justify-content: space-between; gap: 12px; align-items: flex-start"><span style="font-weight: 800; font-size: 17px">{{ r.t }}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c2501f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M7 17L17 7 M8 7h9v9"></path></svg></span>
+              <span class="mute" style="font-size: 15px">{{ r.d }}</span>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHILD HEALTH + CACFP -->
+    <section class="sec">
+      <div class="wrap g2" style="align-items: stretch; gap: 24px">
+        <div id="health" class="card" style="display: flex; flex-direction: column; gap: 16px">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z M12 9v6 M9 12h6"></path></svg></span>
+          <span class="eyebrow">Child Health</span>
+          <h2 style="font-size: 32px">Healthy living, stronger kids</h2>
+          <p class="mute" style="font-size: 16px">Our healthy meals and snacks are carefully selected which includes all breakfast, lunch, snacks, juice, and milk we serve. We believe promoting healthy eating is just the first step to an overall lifestyle of wellness.</p>
+          <p class="mute" style="font-size: 16px">Public schools in New Jersey have begun an awareness not only of the obesity epidemic in our country, but a lack of knowledge on proper health, nutrition, and daily activity requirements to lead a healthy lifestyle. There is a big emphasis on education for children on nutrition, activity, and overall healthy choices.</p>
+          <p class="mute" style="font-size: 16px">Public schools are making a sincere effort to educate our youth on proper choices beginning with food which will not only help them now, but throughout their lives. This is the time to make good health habits stick. As the children will be focusing on these fundamentals in their elementary schools, we are going to incorporate healthy lifestyle choices throughout our center.</p>
+          <div style="background: #fefce8; border: 1px solid #f3e8a6; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 800">Flu vaccine and immunizations</span><span class="mute" style="font-size: 15px">Please be sure that your child receives their flu vaccine and an updated immunization record is brought into the center. The state requires every child that attends a childcare center to receive their flu vaccine or obtain a medical exemption.</span></div>
+          <ul style="display: flex; flex-direction: column; gap: 10px; margin-top: 4px">
+            <li><a class="tlink" href="https://www.preciousbutterflieschildcare.com/wp-content/uploads/2016/02/NJHealthDept_Preschool_ImmunizationReqs_Appendix4_InfoPkg2016.pdf">NJ preschool immunization requirements (PDF)</a></li>
+            <li><a class="tlink" href="https://www.preciousbutterflieschildcare.com/wp-content/uploads/2016/02/UniversalHealthRecord_Appendix1_InfoPkg2016.pdf">Universal Health Record form (PDF)</a></li>
+          </ul>
+        </div>
+        <div id="cacfp" class="card" style="display: flex; flex-direction: column; gap: 16px; background: #fffbea; border-color: #f3e8a6">
+          <span class="ic p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2-2-6-2-7.5 1S4 16 7 19c1.5 1.5 3 1.5 5 .5 2 1 3.5 1 5-.5 3-3 4-8 2.5-11S14 5 12 7z M12 7c0-2 1-4 3-4"></path></svg></span>
+          <span class="eyebrow">CACFP</span>
+          <h2 style="font-size: 32px">Child and Adult Care Food Program (CACFP)</h2>
+          <p class="mute" style="font-size: 16px">CACFP provides aid to child and adult care institutions and family or group day care homes for the provision of nutritious foods that contribute to the wellness, healthy growth, and development of young children, and the health and wellness of older adults and chronically impaired disabled persons.</p>
+          <p class="mute" style="font-size: 16px">Through CACFP, more than 4.2 million children and 130,000 adults receive nutritious meals and snacks each day as part of the day care they receive.</p>
+          <p class="mute" style="font-size: 16px">By participating in the program, we ensure that your child eats tasty, healthy and nutritious meals every day. We actively encourage children to eat and try new things during meal times. We believe that teaching children healthy eating habits from the start will help them become healthy teenagers and adults later in life.</p>
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <span style="font-weight: 800">We encourage preschoolers to learn about healthy eating through fun programs such as</span>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap"><span class="chip" style="background: #ffffff; border: 1px solid #f3e8a6">Discover MyPlate</span><span class="chip" style="background: #ffffff; border: 1px solid #f3e8a6">Grow It, Try It, Like It!</span></div>
+          </div>
+          <a class="tlink" href="https://www.fns.usda.gov/cacfp">Read more at USDA.gov</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section style="padding: 0 0 96px">
+      <div class="wrap">
+        <div style="background: #2d2640; color: #ffffff; border-radius: 32px; padding: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+          <div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 420px"><h2 style="font-size: 30px; color: #ffffff">Can’t find what you need?</h2><p style="color: #d9d1ec">Call us at 732-339-0021 or send a fax to 848-202-1333 and we’ll help.</p></div>
+          <div class="btns"><a class="btn btn-p" href="tel:7323390021">Call 732-339-0021</a><a class="btn btn-o" href="Contact.dc.html">Contact us</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dc-import name="Footer" hint-size="100%,560px"></dc-import>
+  <div class="show-m" style="position: sticky; bottom: 0; z-index: 40; background: #fffdf5; border-top: 1px solid #ece5d3; padding: 10px 14px; gap: 10px; box-shadow: 0 -8px 24px rgba(45, 38, 64, 0.12)">
+    <a class="btn btn-o" href="tel:7323390021" style="flex: 1; min-height: 50px; padding: 0 12px">Call</a>
+    <a class="btn btn-p" href="Enroll.dc.html" style="flex: 1.6; min-height: 50px; padding: 0 12px">Schedule a Tour</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const hub = [
+      { id: 'calendars', t: 'Calendars', s: 'School year and summer camp', tint: '', icon: 'M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4' },
+      { id: 'newsletters', t: 'Newsletters', s: '“Under Our Wings” and news', tint: 'l', icon: 'M3 5h18v14H3z M3 6l9 7 9-7' },
+      { id: 'resources', t: 'Resources', s: 'Trusted links for parents', tint: 'p', icon: 'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7 M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7' },
+      { id: 'forms', t: 'Forms & Documents', s: 'Enrollment packet, handbook', tint: '', icon: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M12 18v-6 M9 15l3 3 3-3' },
+      { id: 'health', t: 'Child Health', s: 'Immunizations and wellness', tint: 'l', icon: 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z M12 9v6 M9 12h6' },
+      { id: 'cacfp', t: 'CACFP', s: 'Our approved meal program', tint: 'p', icon: 'M7 2v8a2 2 0 0 1-4 0V2 M5 10v12 M17 22V2c-2.5 0-4 3-4 7s1.5 5 4 5' }
+    ];
+    const news = [
+      { t: 'Flu Vaccine and Immunizations Update', d: 'Published September 23, 2017' },
+      { t: 'Under Our Wings in June', d: 'Published June 12, 2016' },
+      { t: 'Under Our Wings in May', d: 'Published May 1, 2016' },
+      { t: 'Under Our Wings April', d: 'Published April 6, 2016' }
+    ];
+    const docGroups = [
+      { t: 'Enrollment forms', items: [
+        { t: 'Enrollment Packet', url: 'https://www.preciousbutterflieschildcare.com/wp-content/uploads/2016/03/PBCCChildInfoPkg2016.pdf', d: 'Child information package for new families' },
+        { t: 'Universal Health Record', url: 'https://www.preciousbutterflieschildcare.com/wp-content/uploads/2016/02/UniversalHealthRecord_Appendix1_InfoPkg2016.pdf', d: 'To be completed by your child’s doctor' },
+        { t: 'Tuition Policy', url: 'https://www.preciousbutterflieschildcare.com/wp-content/uploads/2016/02/TuitionPolicy_Appendix3_InfoPkg2016.pdf', d: 'Tuition, payments and related policies' },
+        { t: 'DCF Information to Parents', url: 'https://www.preciousbutterflieschildcare.com/wp-content/uploads/2016/02/DCF_InfoToParents_Appendix2_InfoPkg2016.pdf', d: 'From the NJ Department of Children and Families' }
+      ] },
+      { t: 'Documents', items: [
+        { t: 'Parent Handbook', url: 'https://www.preciousbutterflieschildcare.com/wp-content/uploads/2016/03/PBCCParentHandbook2016_v1.1.pdf', d: 'Everything families need to know about our center' },
+        { t: 'NJ Health Department Preschool Immunization Requirements', url: 'https://www.preciousbutterflieschildcare.com/wp-content/uploads/2016/02/NJHealthDept_Preschool_ImmunizationReqs_Appendix4_InfoPkg2016.pdf', d: 'Required immunizations for preschool children' }
+      ] }
+    ];
+    const resources = [
+      { t: 'American Academy of Pediatrics', d: 'Committed to the attainment of optimal physical, mental, and social health and well-being for all infants, children, adolescents, and young adults.', url: 'https://www.aap.org/' },
+      { t: 'National Association for the Education of Young Children', d: 'The National Association for the Education of Young Children (NAEYC) is dedicated to improving the well-being of all young children, with particular focus on the quality of educational and developmental services for all children from birth through age 8.', url: 'https://www.naeyc.org/' },
+      { t: 'National Institute for Early Education Research', d: 'The National Institute for Early Education Research supports early childhood education initiatives by providing objective, nonpartisan information based on research.', url: 'https://nieer.org/' },
+      { t: 'NJ Department of Education-Early Childhood', d: 'The Division of Early Childhood Education (DECE) of the New Jersey Department of Education has programmatic responsibility for preschool through 3rd grade (PK3) programs.', url: 'https://www.nj.gov/education/ece/' },
+      { t: 'Scholastic Books', d: 'Scholastic, the global children’s publishing, education and media company, has a corporate mission supported through all of its divisions of helping children around the world to read and learn.', url: 'https://www.scholastic.com/' },
+      { t: 'Travel for Kids', d: 'Planning trips with kids is easier than you might think - do a little research, find the itinerary and budget that works for your family, and everything will fall into place.', url: 'https://www.travelforkids.com/' },
+      { t: 'NJ Family Care', d: 'NJ Family Care provides health coverage, and their website includes detailed information on check ups, vaccinations, screenings, and more for parents.', url: 'https://www.njfamilycare.org/' }
+    ];
+    return { hub, news, docGroups, resources };
+  }
+}
+</script>
+</body>
+</html>
