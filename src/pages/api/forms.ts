@@ -6,6 +6,7 @@
 // Worker settings:
 //   APPS_SCRIPT_URL       the Apps Script web app URL (set in wrangler.jsonc)
 //   APPS_SCRIPT_SECRET    secret: the FORM_SECRET printed by setup() in the Apps Script
+//                         (a secret named FORM_SECRET is accepted too)
 //   TURNSTILE_SECRET_KEY  optional: enables Cloudflare Turnstile checks
 //                         (set PUBLIC_TURNSTILE_SITE_KEY at build time to show the widget)
 import type { APIRoute } from 'astro';
@@ -135,7 +136,8 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     .map(([name, label]) => [label, value(name)] as const)
     .filter(([, v]) => v !== '');
 
-  if (!cfg.APPS_SCRIPT_URL || !cfg.APPS_SCRIPT_SECRET) {
+  const scriptSecret = cfg.APPS_SCRIPT_SECRET || cfg.FORM_SECRET;
+  if (!cfg.APPS_SCRIPT_URL || !scriptSecret) {
     console.error('[forms] Email delivery is not configured (APPS_SCRIPT_URL, APPS_SCRIPT_SECRET).');
     return errorPage('Our online form is temporarily unavailable.', 503);
   }
@@ -148,7 +150,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        secret: cfg.APPS_SCRIPT_SECRET,
+        secret: scriptSecret,
         form: key,
         subject: `${form.subject}${name ? `: ${name}` : ''}`,
         replyTo: email,
