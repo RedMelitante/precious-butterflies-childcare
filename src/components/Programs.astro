@@ -41,12 +41,14 @@ class Component extends DCLogic {
 const __props = { ...{}, ...Astro.props };
 const __v = { ...__props, ...new Component(__props).renderVals() };
 const { full, flex, incl } = __v;
+import HeroBg from './HeroBg.astro';
 ---
 <div style="width: 100%; min-height: 100vh; background: #fffdf5; display: flex; flex-direction: column; font-family: Nunito, sans-serif; color: #2d2640">
   <Header active="programs" />
   <main>
     <!-- HERO -->
-    <section style="padding: 64px 0 56px; position: relative; overflow: hidden">
+    <section data-hero="hero-bg" style="padding: 96px 0 88px; position: relative; overflow: hidden; isolation: isolate">
+      <HeroBg />
       <svg class="bfly hide-m" width="120" height="120" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="right: 140px; top: 56px; transform: rotate(14deg)"><path d="M24 16v20 M24 20C18 8 6 8 7 17c1 7 9 8 17 7 M24 20c6-12 18-12 17-3-1 7-9 8-17 7 M24 25c-7 1-13 6-10 11 3 4 8-1 10-6 M24 25c7 1 13 6 10 11-3 4-8-1-10-6 M24 16c-2-4-4-6-6-7 M24 16c2-4 4-6 6-7"></path></svg>
       <div class="wrap">
         <div class="sh" style="margin-bottom: 0">

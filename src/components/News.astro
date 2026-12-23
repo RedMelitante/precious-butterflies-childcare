@@ -2,18 +2,24 @@
 // Generated from docs/design/News.dc.html (Claude Design handoff), then edited by hand.
 import Header from './Header.astro';
 import Footer from './Footer.astro';
+import HeroBg from './HeroBg.astro';
 ---
 <div style="width: 100%; min-height: 100vh; background: #fffdf5; display: flex; flex-direction: column; font-family: Nunito, sans-serif; color: #2d2640">
   <Header active="parent" />
   <main>
-    <section style="padding: 64px 0 40px">
+    <section data-hero="hero-bg" style="padding: 64px 0 48px; position: relative; overflow: hidden; isolation: isolate">
+      <HeroBg />
       <div class="wrap">
         <nav class="crumb" aria-label="Breadcrumb" style="justify-content: center; margin-bottom: 18px"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/parent-info/">Parent Info</a><span aria-hidden="true">›</span><span style="color: #2d2640">News and Updates</span></nav>
-        <div class="sh" style="margin-bottom: 36px">
+        <div class="sh" style="margin-bottom: 0">
           <span class="ic l" style="width: 64px; height: 64px; border-radius: 20px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3z M3 6l9 7 9-7"></path></svg></span>
           <h1 class="h1">News and Updates</h1>
           <p class="lead">“Under Our Wings” newsletters and updates for our families.</p>
         </div>
+      </div>
+    </section>
+    <section style="padding: 40px 0 40px">
+      <div class="wrap">
         <div class="g4 k2" style="gap: 14px"><a href="#flu" class="card" style="display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; text-decoration: none; color: #2d2640"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px">Flu Vaccine and Immunizations Update</span><span class="mute" style="font-size: 14px; font-weight: 700">Published September 23, 2017</span></a><a href="#june" class="card" style="display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; text-decoration: none; color: #2d2640"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px">Under Our Wings in June</span><span class="mute" style="font-size: 14px; font-weight: 700">Published June 12, 2016</span></a><a href="#may" class="card" style="display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; text-decoration: none; color: #2d2640"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px">Under Our Wings in May</span><span class="mute" style="font-size: 14px; font-weight: 700">Published May 1, 2016</span></a><a href="#april" class="card" style="display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; text-decoration: none; color: #2d2640"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px">Under Our Wings April</span><span class="mute" style="font-size: 14px; font-weight: 700">Published April 6, 2016</span></a></div>
       </div>
     </section>

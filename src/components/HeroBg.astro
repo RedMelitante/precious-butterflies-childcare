@@ -1,0 +1,8 @@
+---
+// Shared hero background (design: data-hero="hero-bg"). Sits behind the first section of
+// every page: the butterflies-and-meadow picture at 40% opacity, anchored to the bottom so the
+// grass and daisies show, fading into the cream page colour over the last 18%.
+// The section that holds it needs: position: relative; overflow: hidden; isolation: isolate.
+---
+<img src="/images/hero-butterflies.webp" width="1500" height="1075" alt="" aria-hidden="true" decoding="async" fetchpriority="low" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; opacity: 0.4; z-index: -1; pointer-events: none" />
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(255, 253, 245, 0) 82%, #fffdf5 100%)"></div>

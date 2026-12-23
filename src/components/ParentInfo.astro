@@ -48,18 +48,24 @@ class Component extends DCLogic {
 const __props = { ...{}, ...Astro.props };
 const __v = { ...__props, ...new Component(__props).renderVals() };
 const { hub, news, docGroups, resources } = __v;
+import HeroBg from './HeroBg.astro';
 ---
 <div style="width: 100%; min-height: 100vh; background: #fffdf5; display: flex; flex-direction: column; font-family: Nunito, sans-serif; color: #2d2640">
   <Header active="parent" />
   <main>
     <!-- HERO + HUB -->
-    <section style="padding: 64px 0 80px">
+    <section data-hero="hero-bg" style="padding: 120px 0 112px; position: relative; overflow: hidden; isolation: isolate">
+      <HeroBg />
       <div class="wrap">
-        <div class="sh" style="margin-bottom: 44px">
+        <div class="sh" style="margin-bottom: 0">
           <span class="ic l" style="width: 64px; height: 64px; border-radius: 20px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z M22 21v-2a4 4 0 0 0-3-3.9 M16 3.1a4 4 0 0 1 0 7.8"></path></svg></span>
           <h1 class="h1">Parent Info</h1>
           <p class="lead">Calendars, newsletters, forms and health information, all in one place.</p>
         </div>
+      </div>
+    </section>
+    <section style="padding: 40px 0 80px">
+      <div class="wrap">
         <div class="g3" style="gap: 16px">
           {(hub).map((h) => (<Fragment>
             <a href={`#${h.id}`} class="card" style="display: flex; gap: 18px; align-items: center; padding: 22px 24px; text-decoration: none; color: #2d2640">

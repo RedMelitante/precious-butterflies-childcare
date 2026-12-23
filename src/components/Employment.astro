@@ -3,11 +3,13 @@
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import FormGuard from './FormGuard.astro';
+import HeroBg from './HeroBg.astro';
 ---
 <div style="width: 100%; min-height: 100vh; background: #fffdf5; display: flex; flex-direction: column; font-family: Nunito, sans-serif; color: #2d2640">
   <Header active="none" />
   <main>
-    <section style="padding: 64px 0 80px">
+    <section data-hero="hero-bg" style="padding: 64px 0 80px; position: relative; overflow: hidden; isolation: isolate">
+      <HeroBg />
       <div class="wrap g2">
         <div style="display: flex; flex-direction: column; gap: 20px">
           <span class="eyebrow" style="display: flex; gap: 10px; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3z M8 7V4h8v3 M3 12h18"></path></svg>Employment</span>

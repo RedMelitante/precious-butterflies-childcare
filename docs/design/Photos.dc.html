@@ -15,13 +15,19 @@
 <div style="width: 100%; min-height: 100vh; background: #fffdf5; display: flex; flex-direction: column; font-family: Nunito, sans-serif; color: #2d2640">
   <dc-import name="Header" active="photos" hint-size="100%,124px"></dc-import>
   <main>
-    <section style="padding: 64px 0 96px">
+    <section data-hero="hero-bg" style="padding: 64px 0 48px; position: relative; overflow: hidden; isolation: isolate">
+      <img src="../assets/images/hero-butterflies.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; opacity: 0.4; z-index: -1; pointer-events: none">
+      <div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(255, 253, 245, 0) 82%, #fffdf5 100%)"></div>
       <div class="wrap">
-        <div class="sh" style="margin-bottom: 36px">
+        <div class="sh" style="margin-bottom: 0">
           <span class="ic l" style="width: 64px; height: 64px; border-radius: 20px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3z M3 16l5-5 4 4 3-3 6 6 M15.5 8.5h.01"></path></svg></span>
           <h1 class="h1">Our Photos</h1>
           <p class="lead">A peek inside our days: crafts, outdoor play and time together.</p>
         </div>
+      </div>
+    </section>
+    <section style="padding: 40px 0 96px">
+      <div class="wrap">
         <div role="group" aria-label="Filter photos by album" style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 36px">
           <sc-for list="{{ albums }}" as="a" hint-placeholder-count="4">
             <button type="button" onClick="{{ a.pick }}" aria-pressed="{{ a.pressed }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid {{ a.border }}; background: {{ a.bg }}; color: {{ a.color }}; font: 800 15px Nunito, sans-serif; cursor: pointer">{{ a.label }}</button>
@@ -195,7 +201,7 @@
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3430}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3566}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
