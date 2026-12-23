@@ -16,7 +16,9 @@
   <dc-import name="Header" active="programs" menu="{{ showMenu }}" hint-size="100%,124px"></dc-import>
   <main>
     <!-- HERO -->
-    <section style="padding: 40px 0 72px">
+    <section data-hero="hero-bg" style="padding: 40px 0 72px; position: relative; overflow: hidden; isolation: isolate">
+      <img src="../assets/images/hero-butterflies.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; opacity: 0.4; z-index: -1; pointer-events: none">
+      <div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(255, 253, 245, 0) 82%, #fffdf5 100%)"></div>
       <div class="wrap" style="display: flex; flex-direction: column; gap: 32px">
         <nav class="crumb" aria-label="Breadcrumb"><a href="Home.dc.html">Home</a><span aria-hidden="true">›</span><a href="Programs.dc.html">Programs</a><span aria-hidden="true">›</span><span style="color: #2d2640">{{ p.name }}</span></nav>
         <div class="g2">
@@ -144,7 +146,7 @@
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"program":{"editor":"enum","options":["infants","toddlers","preschool","kindergarten","aftercare","dropin"],"default":"infants"},"showMenu":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":4190}}'>
+<script type="text/x-dc" data-dc-script data-props='{"program":{"editor":"enum","options":["infants","toddlers","preschool","kindergarten","aftercare","dropin"],"default":"infants"},"showMenu":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":4276}}'>
 class Component extends DCLogic {
   renderVals() {
     const I = {

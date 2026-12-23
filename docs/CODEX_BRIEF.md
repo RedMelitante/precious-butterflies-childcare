@@ -4,7 +4,7 @@ Rebuild of preciousbutterflieschildcare.com in **Astro** on the **Elementary** t
 
 - Business name (always exact): **Precious Butterflies Child Care**
 - Address: 2050 Woodbridge Ave., Edison, NJ 08817
-- Phone: 732-339-0021 · Fax: 848-202-1333
+- Phone: 732-339-0021 · Fax: 848-202-1333 · Email: preciousbutterflieschildcare@gmail.com
 - Facebook: https://www.facebook.com/PreciousButterflies
 - Say "member of NAEYC". Never say "NAEYC accredited".
 - Live design: https://claude.ai/artifact/Ub4TKwrKrPBx6BP5KMFB7U
@@ -25,6 +25,8 @@ Files ending in `Mobile.dc.html` only show the matching page at 390 px wide, so 
 - Colors: Sunshine `#fef08a` · Butter `#fefce8` · Cream `#fffdf5` (page background) · Monarch `#c2501f` (buttons, links) · Lilac `#6d4fc2` (butterfly motif, accents) · Ink `#2d2640` (text, footer)
 - Type: **Fredoka 600** for headings, **Nunito** for body text (Google Fonts)
 - Breakpoints: 1000 px (tablet) and 760 px (mobile); see `site.css`
+
+- Hero background: `hero-butterflies.jpg` sits behind the first (hero) section of every page at 40% opacity, covering the section and anchored to the bottom of the picture (object-position: center bottom) so the grass and daisies show, with a gradient that fades into the cream page colour over the last 18%. Build it as one shared hero background in the layout.
 
 ## Pages and URLs
 
@@ -65,7 +67,7 @@ All six program pages share one template (`Program.dc.html`, switched by its `pr
   - On mobile: logo, a call button and a menu button that opens the full menu (`MobileMenu.dc.html`).
 - **Footer** (`Footer.dc.html`)
   - Logo, tagline and the NAEYC member badge.
-  - Visit / phone / fax, quick links, a "Come visit" call to action and Facebook.
+  - Visit / phone / fax / email (mailto link), quick links, a "Come visit" call to action and Facebook.
   - Bottom row: `© 2026 by Digital Services Master` (link to https://digitalservicesmaster.com/, new tab), a Privacy Policy link, and the business name and address.
 - **Mobile sticky bar:** "Call" plus "Schedule a Tour", fixed to the bottom of every page on mobile.
 
@@ -81,7 +83,7 @@ All six program pages share one template (`Program.dc.html`, switched by its `pr
 
 ## Forms (the design only links to the thank-you pages, so wire these for real)
 
-Where leads go isn't confirmed yet. Ask the center for the email address that should receive form submissions.
+Send submissions to preciousbutterflieschildcare@gmail.com (the center's email on the current site); confirm with the center.
 
 | Form | Fields | On success |
 |---|---|---|
@@ -135,7 +137,7 @@ Don't carry over: the old news archive, the keyword-stuffed "daycare, daycare…
 
 ## Still to confirm with the center
 
-1. The email address that receives form submissions.
+1. That form submissions should go to preciousbutterflieschildcare@gmail.com.
 2. Review of the Privacy Policy text (`Privacy.dc.html`), which is a template.
 3. Full weekly opening hours for the schema (the design only shows program hours).
 4. Original logo file and full-size photos, if available.

@@ -16,13 +16,19 @@
   <dc-import name="Header" active="parent" hint-size="100%,124px"></dc-import>
   <main>
     <!-- HERO + HUB -->
-    <section style="padding: 64px 0 80px">
+    <section data-hero="hero-bg" style="padding: 120px 0 112px; position: relative; overflow: hidden; isolation: isolate">
+      <img src="../assets/images/hero-butterflies.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; opacity: 0.4; z-index: -1; pointer-events: none">
+      <div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(255, 253, 245, 0) 82%, #fffdf5 100%)"></div>
       <div class="wrap">
-        <div class="sh" style="margin-bottom: 44px">
+        <div class="sh" style="margin-bottom: 0">
           <span class="ic l" style="width: 64px; height: 64px; border-radius: 20px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z M22 21v-2a4 4 0 0 0-3-3.9 M16 3.1a4 4 0 0 1 0 7.8"></path></svg></span>
           <h1 class="h1">Parent Info</h1>
           <p class="lead">Calendars, newsletters, forms and health information, all in one place.</p>
         </div>
+      </div>
+    </section>
+    <section style="padding: 40px 0 80px">
+      <div class="wrap">
         <div class="g3" style="gap: 16px">
           <sc-for list="{{ hub }}" as="h" hint-placeholder-count="6">
             <a href="#{{ h.id }}" class="card" style="display: flex; gap: 18px; align-items: center; padding: 22px 24px; text-decoration: none; color: #2d2640">
@@ -162,7 +168,7 @@
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5200}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5544}}'>
 class Component extends DCLogic {
   renderVals() {
     const hub = [

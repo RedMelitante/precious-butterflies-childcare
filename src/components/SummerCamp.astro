@@ -20,12 +20,14 @@ class Component extends DCLogic {
 const __props = { ...{}, ...Astro.props };
 const __v = { ...__props, ...new Component(__props).renderVals() };
 const { safe } = __v;
+import HeroBg from './HeroBg.astro';
 ---
 <div style="width: 100%; min-height: 100vh; background: #fffdf5; display: flex; flex-direction: column; font-family: Nunito, sans-serif; color: #2d2640">
   <Header active="programs" />
   <main>
     <!-- HERO -->
-    <section style="padding: 40px 0 80px">
+    <section data-hero="hero-bg" style="padding: 40px 0 80px; position: relative; overflow: hidden; isolation: isolate">
+      <HeroBg />
       <div class="wrap" style="display: flex; flex-direction: column; gap: 32px">
         <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/programs/">Programs</a><span aria-hidden="true">›</span><span style="color: #2d2640">Summer Camp</span></nav>
         <div class="g2">
